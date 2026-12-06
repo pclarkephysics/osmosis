@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St Romero's Osmosis Lab — AQA GCSE Biology</title>
+<style>
+  :root {
+    --bg: #f3f8f4;
+    --surface: #ffffff;
+    --surface-alt: #eaf4ec;
+    --surface-hover: #dff0e3;
+    --border: #c5decb;
+    --text: #14291b;
+    --text-muted: #45614e;
+    --primary: #15803d;
+    --primary-dark: #14532d;
+    --primary-light: #22c55e;
+    --primary-soft: #dcfce7;
+    --accent: #0f766e;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --shadow: 0 4px 16px rgba(20, 83, 45, 0.08);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --font-base: 16px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c1710;
+    --surface: #132319;
+    --surface-alt: #1a2f22;
+    --surface-hover: #213c2b;
+    --border: #2b4c37;
+    --text: #e8f5ec;
+    --text-muted: #9ec0aa;
+    --primary: #22c55e;
+    --primary-dark: #4ade80;
+    --primary-light: #16a34a;
+    --primary-soft: #133521;
+    --accent: #2dd4bf;
+    --warn: #fbbf24;
+    --warn-bg: #3b2a0b;
+    --danger: #f87171;
+    --danger-bg: #3b1313;
+    --success: #4ade80;
+    --success-bg: #11331e;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  html.projector-mode, body.projector-mode {
+    --font-base: 20px;
+    --border: #9bc4a6;
+  }
+  html[data-theme="dark"].projector-mode, [data-theme="dark"] body.projector-mode {
+    --border: #3c694c;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: var(--font-base); scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background 0.25s ease, color 0.25s ease;
+    min-height: 100vh;
+  }
+
+  /* Header & Navigation */
+  .app-header {
+    background: linear-gradient(135deg, #14532d 0%, #15803d 55%, #0f766e 100%);
+    color: #ffffff;
+    padding: 0.9rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  }
+  .header-inner, .tab-nav-inner, .app-main { max-width: 1360px; margin: 0 auto; }
+  html.projector-mode .header-inner,
+  html.projector-mode .tab-nav-inner,
+  html.projector-mode .app-main { max-width: 1560px; }
+  .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .brand { display: flex; align-items: center; gap: 0.75rem; }
+  .brand-logo {
+    width: 44px; height: 44px; background: rgba(255,255,255,0.16);
+    border: 2px solid rgba(255,255,255,0.35); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+  .brand-sub { font-size: 0.78rem; opacity: 0.9; font-weight: 500; }
+  .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .ctrl-btn, .ctrl-select {
+    background: rgba(255,255,255,0.15); color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 8px;
+    padding: 0.42rem 0.75rem; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+    transition: background 0.18s; font-family: inherit;
+  }
+  .ctrl-btn:hover, .ctrl-select:hover { background: rgba(255,255,255,0.26); }
+  .ctrl-btn.active { background: #ffffff; color: #14532d; border-color: #ffffff; }
+  .ctrl-select option { color: #14291b; background: #ffffff; }
+
+  .tab-nav {
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 0.5rem 1.25rem; position: sticky; top: 72px; z-index: 90;
+  }
+  .tab-nav-inner { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tab-btn {
+    background: transparent; color: var(--text-muted); border: 1px solid transparent;
+    border-radius: 10px; padding: 0.58rem 1rem; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;
+    transition: all 0.2s; font-family: inherit;
+  }
+  .tab-btn:hover { background: var(--surface-alt); color: var(--text); }
+  .tab-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 3px 10px rgba(21,128,61,0.28); }
+
+  .app-main { padding: 1.4rem 1.25rem 3rem; }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1.25rem;
+  }
+  .section-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.2rem; }
+  .section-intro h2 { margin: 0 0 0.2rem; font-size: 1.45rem; color: var(--primary-dark); }
+  .section-intro p { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+
+  .btn {
+    background: var(--primary); color: #ffffff; border: none; border-radius: var(--radius-sm);
+    padding: 0.58rem 1.05rem; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+    transition: all 0.18s; font-family: inherit;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--surface-hover); filter: none; }
+  .btn-accent { background: var(--accent); color: #ffffff; }
+  .btn-sm { padding: 0.38rem 0.72rem; font-size: 0.8rem; }
+
+  .badge {
+    display: inline-flex; align-items: center; padding: 0.18rem 0.58rem;
+    border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .badge-all { background: var(--primary-soft); color: var(--primary-dark); }
+  .badge-higher { background: #fae8ff; color: #86198f; }
+  .badge-marks { background: var(--warn-bg); color: var(--warn); }
+  [data-theme="dark"] .badge-higher { background: #4a1d57; color: #f0abfc; }
+
+  .progress-wrap { background: var(--surface-alt); border-radius: 999px; height: 11px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-fill { background: linear-gradient(90deg, var(--primary), var(--accent)); height: 100%; width: 0%; transition: width 0.35s ease; }
+
+  /* Flashcards */
+  .fc-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem; }
+  .fc-scene { perspective: 1100px; height: 250px; cursor: pointer; }
+  html.projector-mode .fc-scene { height: 305px; }
+  .fc-card { position: relative; width: 100%; height: 100%; transition: transform 0.55s cubic-bezier(0.22,1,0.36,1); transform-style: preserve-3d; }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: var(--radius); border: 2px solid var(--border); padding: 1.1rem;
+    display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); overflow-y: auto;
+  }
+  .fc-front { background: linear-gradient(155deg, var(--surface) 0%, var(--surface-alt) 100%); }
+  .fc-card.mastered .fc-front { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(34,197,94,0.2); }
+  .fc-term { font-size: 1.24rem; font-weight: 800; color: var(--primary-dark); text-align: center; margin: auto 0; line-height: 1.25; }
+  .fc-back { background: var(--surface); border-color: var(--primary); transform: rotateY(180deg); }
+  .fc-def { font-size: 0.88rem; margin: 0.2rem 0 0.5rem; }
+  .fc-tip { background: var(--warn-bg); color: var(--warn); border-left: 3px solid var(--warn); border-radius: 6px; padding: 0.45rem 0.6rem; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.45rem; }
+  .fc-master-btn { align-self: flex-end; font-size: 0.76rem; padding: 0.28rem 0.62rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); cursor: pointer; font-weight: 700; }
+  .fc-master-btn.is-mastered { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Interactive Lab */
+  .lab-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.25rem; align-items: start; }
+  .cell-compare-grid, .practical-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; margin-top: 0.9rem; }
+  @media (max-width: 960px) { .lab-grid, .cell-compare-grid, .practical-grid { grid-template-columns: 1fr; } }
+  .sim-canvas-wrap { background: var(--surface-alt); border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  #molCanvas { width: 100%; height: 390px; display: block; }
+  .sim-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem; margin-top: 0.85rem; }
+  @media (max-width: 640px) { .sim-metrics { grid-template-columns: 1fr; } }
+  .metric-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.7rem; text-align: center; }
+  .metric-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+  .metric-val { font-size: 1.12rem; font-weight: 800; color: var(--primary-dark); margin-top: 0.15rem; }
+  .slider-group { margin-bottom: 0.88rem; }
+  .slider-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .slider-header span:last-child { color: var(--primary-dark); }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; height: 6px; }
+  .live-explain { background: var(--primary-soft); border-left: 4px solid var(--primary); border-radius: 8px; padding: 0.8rem 0.95rem; font-size: 0.88rem; margin-top: 0.8rem; }
+  .live-explain.denatured { background: var(--danger-bg); border-left-color: var(--danger); color: var(--danger); }
+  .cell-stage { background: var(--surface-alt); border: 2px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; }
+  .cell-status-pill { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px; font-weight: 800; font-size: 0.82rem; margin: 0.4rem 0; background: var(--primary-soft); color: var(--primary-dark); }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin: 0.6rem 0; }
+  table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 0.5rem; text-align: center; }
+  table.data-table th { background: var(--surface-alt); color: var(--primary-dark); }
+
+  /* Apply Knowledge */
+  .stat-chip { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.45rem 0.85rem; font-weight: 800; font-size: 0.88rem; color: var(--primary-dark); }
+  .scenario-nav { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-bottom: 1.1rem; }
+  .scen-pill { padding: 0.38rem 0.72rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.79rem; font-weight: 700; cursor: pointer; }
+  .scen-pill:hover { background: var(--surface-hover); }
+  .scen-pill.completed { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+  .scen-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .scenario-layout { display: grid; grid-template-columns: 310px 1fr; gap: 1.35rem; align-items: start; }
+  @media (max-width: 860px) { .scenario-layout { grid-template-columns: 1fr; } }
+  .scenario-visual { background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem; text-align: center; }
+  .choice-grid { display: grid; gap: 0.6rem; margin: 0.9rem 0; }
+  .choice-btn { text-align: left; background: var(--surface-alt); color: var(--text); border: 2px solid var(--border); border-radius: 10px; padding: 0.78rem 1rem; font-size: 0.92rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .choice-btn:hover { border-color: var(--primary); background: var(--surface-hover); }
+  .choice-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+  .choice-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+  .cloze-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; line-height: 2.15; font-size: 0.96rem; margin: 0.85rem 0; }
+  .cloze-select { font-family: inherit; font-size: 0.9rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 7px; border: 2px solid var(--primary); background: var(--surface); color: var(--text); margin: 0 0.2rem; cursor: pointer; max-width: 100%; }
+  .cloze-select.sel-correct { border-color: var(--success); background: var(--success-bg); }
+  .cloze-select.sel-wrong { border-color: var(--danger); background: var(--danger-bg); }
+  .feedback-banner { border-radius: 12px; padding: 1rem 1.15rem; margin-top: 1rem; display: none; }
+  .feedback-banner.show { display: block; }
+  .feedback-banner.fb-success { background: var(--success-bg); border: 2px solid var(--success); }
+  .feedback-banner.fb-error { background: var(--danger-bg); border: 2px solid var(--danger); }
+  #fireworksCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9998; }
+  #redFlashOverlay { position: fixed; inset: 0; background: rgba(220,38,38,0.45); pointer-events: none; opacity: 0; z-index: 9997; transition: opacity 0.12s; }
+  #redFlashOverlay.flash { opacity: 1; }
+
+  /* Exam Practice */
+  .exam-part { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin: 0.85rem 0; }
+  .exam-textarea { width: 100%; min-height: 76px; border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem; font-family: inherit; font-size: 0.92rem; background: var(--surface); color: var(--text); }
+  .exam-num-input { width: 130px; padding: 0.45rem 0.65rem; border: 2px solid var(--border); border-radius: 8px; font-weight: 700; background: var(--surface); color: var(--text); }
+  .kw-pill { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px; font-size: 0.76rem; font-weight: 700; margin: 0.3rem 0.3rem 0 0; }
+  .kw-hit { background: var(--success-bg); color: var(--success); border: 1px solid var(--success); }
+  .kw-miss { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+  .ms-box { margin-top: 0.75rem; background: var(--surface); border-left: 4px solid var(--primary); border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.88rem; }
+  .ms-bullet { margin: 0.35rem 0; padding-bottom: 0.35rem; border-bottom: 1px dashed var(--border); }
+  .ms-bullet:last-child { border-bottom: none; }
+  .ms-note { display: block; font-size: 0.79rem; color: var(--text-muted); font-style: italic; }
+  body.walkthrough-mode .student-input-area { display: none; }
+  body.walkthrough-mode .exam-part { font-size: 1.08rem; }
+
+  /* Worksheet Generator */
+  .ws-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.9rem; margin-bottom: 0.9rem; }
+  .ws-input, .ws-select { width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-alt); color: var(--text); font-family: inherit; font-size: 0.88rem; font-weight: 600; }
+  .ws-sheet { background: #ffffff; color: #111827; border: 1px solid #cbd5e1; border-radius: 10px; padding: 2rem; max-width: 920px; margin: 0 auto; line-height: 1.5; }
+  .ws-sheet h1 { margin: 0; font-size: 1.45rem; color: #14532d; }
+  .ws-sheet h2 { font-size: 1.08rem; color: #14532d; border-bottom: 2px solid #15803d; padding-bottom: 0.2rem; margin: 1.35rem 0 0.7rem; }
+  .ws-meta-bar { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 0.7rem; border: 1.5px solid #14532d; border-radius: 6px; padding: 0.65rem; margin: 0.85rem 0 1.2rem; font-size: 0.85rem; font-weight: 700; }
+  .ws-line { border-bottom: 1px dotted #64748b; height: 1.55rem; }
+  .ws-sheet table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 0.9rem; font-size: 0.86rem; }
+  .ws-sheet th, .ws-sheet td { border: 1px solid #475569; padding: 0.42rem; text-align: center; }
+  .ws-sheet th { background: #ecfdf5; color: #14532d; }
+
+  @media print {
+    @page { margin: 14mm; size: A4 portrait; }
+    body, html { background: #ffffff !important; color: #000000 !important; font-size: 11pt !important; }
+    .app-header, .tab-nav, .no-print, #fireworksCanvas, #redFlashOverlay { display: none !important; }
+    .app-main { padding: 0 !important; max-width: 100% !important; }
+    .tab-panel { display: none !important; }
+    #tab-worksheet { display: block !important; }
+    .ws-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+    .ws-q-block { page-break-inside: avoid; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<canvas id="fireworksCanvas"></canvas>
+<div id="redFlashOverlay"></div>
+
+<header class="app-header no-print">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="13" stroke="#bbf7d0" stroke-width="2.2" stroke-dasharray="3 2.5"/>
+          <circle cx="10" cy="12" r="3" fill="#60a5fa"/><circle cx="11" cy="20" r="3" fill="#60a5fa"/>
+          <circle cx="22" cy="15" r="4.5" fill="#fbbf24"/>
+          <path d="M13 16h5m0 0-2-2m2 2-2 2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>St Romero's Osmosis Lab</h1>
+        <div class="brand-sub">AQA GCSE Biology &amp; Combined Science: Trilogy</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <select id="globalTierSelect" class="ctrl-select">
+        <option value="all">Tier: All (Trilogy &amp; Separate)</option>
+        <option value="foundation">Tier: Foundation</option>
+        <option value="higher">Tier: Higher / Separate</option>
+      </select>
+      <button id="soundToggleBtn" class="ctrl-btn active">🔊 Sound: ON</button>
+      <button id="projectorToggleBtn" class="ctrl-btn">📽️ Projector</button>
+      <button id="themeToggleBtn" class="ctrl-btn">🌙 Dark Mode</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tab-nav no-print">
+  <div class="tab-nav-inner">
+    <button class="tab-btn active" data-tab="flashcards">🗂️ 1. Key Words &amp; Flashcards</button>
+    <button class="tab-btn" data-tab="lab">🔬 2. Interactive Osmosis Lab</button>
+    <button class="tab-btn" data-tab="apply">🧠 3. Apply Your Knowledge</button>
+    <button class="tab-btn" data-tab="exam">📝 4. AQA Exam Practice</button>
+    <button class="tab-btn" data-tab="worksheet">🖨️ 5. Worksheet Generator</button>
+  </div>
+</nav>
+
+<main class="app-main">
+  <!-- SECTION 1: FLASHCARDS -->
+  <section id="tab-flashcards" class="tab-panel active">
+    <div class="section-intro">
+      <div><h2>Key Words &amp; AQA Definitions</h2><p>Click any tile to flip and reveal the AQA-accurate definition and examiner tip.</p></div>
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text-muted);" id="fcProgressLabel">Mastered: 0 / 18</div>
+        <div class="progress-wrap" style="width:200px;margin-top:4px;"><div class="progress-fill" id="fcProgressBar"></div></div>
+      </div>
+    </div>
+    <div class="fc-toolbar">
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <button class="btn btn-sm" id="fcShuffleBtn">🔀 Shuffle Cards</button>
+        <button class="btn btn-secondary btn-sm" id="fcFlipAllBtn">🔄 Flip All</button>
+        <button class="btn btn-secondary btn-sm" id="fcHideMasteredBtn">👁️ Hide Mastered: OFF</button>
+        <button class="btn btn-secondary btn-sm" id="fcResetMasteredBtn">♻️ Reset Progress</button>
+      </div>
+      <input type="search" id="fcSearchInput" class="ws-input" style="max-width:250px;" placeholder="Filter key words...">
+    </div>
+    <div class="flashcard-grid" id="flashcardGrid"></div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE LAB -->
+  <section id="tab-lab" class="tab-panel">
+    <div class="section-intro">
+      <div><h2>Interactive Osmosis Lab</h2><p>Investigate molecular water movement or compare plant vs. animal cells and run a mini Required Practical.</p></div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="btn" id="labModeABtn">⚛️ Mode A: Molecular Membrane</button>
+        <button class="btn btn-secondary" id="labModeBBtn">🧫 Mode B: Plant vs. Animal &amp; Practical</button>
+      </div>
+    </div>
+
+    <div id="labModeA">
+      <div class="lab-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.6rem;font-size:0.84rem;font-weight:700;">
+            <div><span style="color:#2563eb;">● Blue = Water (H₂O)</span> | <span style="color:#d97706;">● Amber = Solute</span> | <span style="color:var(--primary);">▮ Partially Permeable Membrane</span></div>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn btn-sm btn-secondary" id="simPauseBtn">⏸️ Pause</button>
+              <button class="btn btn-sm btn-secondary" id="simResetBtn">↺ Reset</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap"><canvas id="molCanvas" width="760" height="390"></canvas></div>
+          <div class="sim-metrics">
+            <div class="metric-box"><div class="metric-label">Water Crossings (3s)</div><div class="metric-val" id="metricCrossings">L→R: 0 | R→L: 0</div></div>
+            <div class="metric-box"><div class="metric-label">Net Water Movement</div><div class="metric-val" id="metricNetDir">Equilibrium ↔</div></div>
+            <div class="metric-box"><div class="metric-label">Rate of Osmosis</div><div class="metric-val" id="metricRateVal">0.0 units/s</div></div>
+          </div>
+          <div style="margin-top:0.8rem;background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:0.6rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:0.3rem;">
+              <span>LIVE NET RATE OF OSMOSIS OVER TIME</span><span id="gaugeBadge" class="badge badge-all">Steady</span>
+            </div>
+            <canvas id="rateGraphCanvas" width="700" height="90" style="width:100%;height:90px;display:block;"></canvas>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3 style="margin:0 0 0.65rem;font-size:1.05rem;color:var(--primary-dark);">Control Variables</h3>
+          <div class="slider-group"><div class="slider-header"><span>Concentration Gradient</span><span id="valGrad">+60%</span></div><input type="range" id="slGrad" min="-100" max="100" step="10" value="60"></div>
+          <div class="slider-group"><div class="slider-header"><span>Temperature (°C)</span><span id="valTemp">25 °C</span></div><input type="range" id="slTemp" min="5" max="90" step="5" value="25"></div>
+          <div class="slider-group"><div class="slider-header"><span>Surface Area</span><span id="valArea">70%</span></div><input type="range" id="slArea" min="20" max="100" step="10" value="70"></div>
+          <div class="slider-group"><div class="slider-header"><span>Membrane Thickness</span><span id="valThick">14 px</span></div><input type="range" id="slThick" min="8" max="44" step="4" value="14"></div>
+          <div class="slider-group"><div class="slider-header"><span>Permeability (Pores)</span><span id="valPerm">80%</span></div><input type="range" id="slPerm" min="0" max="100" step="10" value="80"></div>
+          <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-top:0.3rem;">Classroom Presets:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin:0.45rem 0;">
+            <button class="btn btn-secondary btn-sm" onclick="applySimPreset('standard')">Standard Lab</button>
+            <button class="btn btn-secondary btn-sm" onclick="applySimPreset('isotonic')">Isotonic (0%)</button>
+            <button class="btn btn-secondary btn-sm" onclick="applySimPreset('waxy')">Waxy Cuticle (0%)</button>
+            <button class="btn btn-secondary btn-sm" onclick="applySimPreset('boiled')">Boiled (85°C)</button>
+            <button class="btn btn-secondary btn-sm" onclick="applySimPreset('fast')">Max Rate</button>
+          </div>
+          <div class="live-explain" id="simLiveExplain"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="labModeB" style="display:none;">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <div><h3 style="margin:0;color:var(--primary-dark);">Plant Cell vs. Animal Cell (Red Blood Cell)</h3><p style="margin:0.2rem 0 0;font-size:0.88rem;color:var(--text-muted);">Cell cytoplasm ≈ 0.30 mol/dm³. Adjust external sugar concentration:</p></div>
+          <div style="min-width:270px;flex:1;max-width:430px;">
+            <div class="slider-header"><span>External Sugar Solution:</span><span id="cellConcReadout">0.30 mol/dm³</span></div>
+            <input type="range" id="cellConcSlider" min="0" max="1.0" step="0.05" value="0.30">
+          </div>
+        </div>
+        <div class="cell-compare-grid">
+          <div class="cell-stage"><h4>Animal Cell (Red Blood Cell)</h4><svg id="animalCellSvg" viewBox="0 0 280 180" width="260" height="168"></svg><div><span class="cell-status-pill" id="animalStatusPill"></span></div><p id="animalStatusDesc" style="font-size:0.85rem;margin:0.35rem 0 0;color:var(--text-muted);"></p></div>
+          <div class="cell-stage"><h4>Plant Cell (Potato / Onion Cell)</h4><svg id="plantCellSvg" viewBox="0 0 280 180" width="260" height="168"></svg><div><span class="cell-status-pill" id="plantStatusPill"></span></div><p id="plantStatusDesc" style="font-size:0.85rem;margin:0.35rem 0 0;color:var(--text-muted);"></p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:0.75rem;">
+          <div><h3 style="margin:0;color:var(--primary-dark);">Mini AQA Required Practical: Potato Cylinders</h3><p style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--text-muted);">Test concentrations to plot % change in mass and identify the isotonic x-intercept.</p></div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+            <label style="font-size:0.84rem;font-weight:700;cursor:pointer;"><input type="checkbox" id="pracBoiledToggle"> Use Boiled Potato</label>
+            <button class="btn btn-sm" id="pracRunAllBtn">▶ Run All 5</button>
+            <button class="btn btn-secondary btn-sm" id="pracResetBtn">↺ Clear Table</button>
+          </div>
+        </div>
+        <div class="practical-grid">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.6rem;" id="pracStepButtons"></div>
+            <table class="data-table"><thead><tr><th>Conc (mol/dm³)</th><th>Start (g)</th><th>Final (g)</th><th>Diff (g)</th><th>% Change</th></tr></thead><tbody id="pracTableBody"></tbody></table>
+            <div class="live-explain" id="pracSummaryBox"></div>
+          </div>
+          <div class="cell-stage"><h4 style="margin:0 0 0.4rem;">% Change in Mass vs. Concentration</h4><svg id="pracGraphSvg" viewBox="0 0 420 270" width="100%"></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: APPLY YOUR KNOWLEDGE -->
+  <section id="tab-apply" class="tab-panel">
+    <div class="section-intro">
+      <div><h2>Apply Your Knowledge (14 AQA Scenarios)</h2><p>Predict outcomes, complete explanations, and beat examiner traps. Every choice list is Fisher-Yates randomised.</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.7rem;">
+        <div class="stat-chip">🏆 Score: <span id="applyScore">0</span></div>
+        <div class="stat-chip">🔥 Streak: <span id="applyStreak">0</span></div>
+        <div class="stat-chip">✅ Done: <span id="applyDone">0</span> / <span id="applyTotal">14</span></div>
+      </div>
+    </div>
+    <div class="progress-wrap" style="margin-bottom:1rem;"><div class="progress-fill" id="applyProgressBar"></div></div>
+    <div class="scenario-nav" id="scenarioNav"></div>
+    <div class="card" id="scenarioCard"></div>
+  </section>
+
+  <!-- SECTION 4: AQA EXAM PRACTICE -->
+  <section id="tab-exam" class="tab-panel">
+    <div class="section-intro">
+      <div><h2>AQA Exam-Style Questions &amp; Mark Schemes</h2><p>Auto-marked maths, Key Word Self-Check for written answers, and Classroom Walkthrough Mode.</p></div>
+      <button class="btn btn-accent" id="walkthroughToggleBtn">👩‍🏫 Walkthrough Mode: OFF</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.95rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;" id="examCategoryPills">
+        <button class="btn btn-sm" data-cat="all">All (10)</button>
+        <button class="btn btn-secondary btn-sm" data-cat="maths">Maths &amp; Graphs</button>
+        <button class="btn btn-secondary btn-sm" data-cat="practical">Required Practical</button>
+        <button class="btn btn-secondary btn-sm" data-cat="sixmark">6-Mark Extended</button>
+        <button class="btn btn-secondary btn-sm" data-cat="unfamiliar">Unfamiliar Contexts</button>
+      </div>
+      <div style="font-size:0.84rem;font-weight:700;color:var(--text-muted);" id="examVisibleCount"></div>
+    </div>
+    <div id="examQuestionsContainer"></div>
+  </section>
+
+  <!-- SECTION 5: WORKSHEET GENERATOR -->
+  <section id="tab-worksheet" class="tab-panel">
+    <div class="no-print">
+      <div class="section-intro">
+        <div><h2>Worksheet &amp; Mark Scheme Generator</h2><p>Generate freshly randomised GCSE worksheets with procedural experimental maths tables for PDF or Word export.</p></div>
+      </div>
+      <div class="card">
+        <div class="ws-config-grid">
+          <div><label style="font-size:0.8rem;font-weight:700;">Worksheet Title</label><input type="text" id="wsTitleInput" class="ws-input" value="St Romero's Osmosis Lab — GCSE Practice Worksheet"></div>
+          <div><label style="font-size:0.8rem;font-weight:700;">Subtitle / Class / Teacher</label><input type="text" id="wsSubtitleInput" class="ws-input" value="AQA GCSE Biology / Combined Science: Trilogy — Cell Transport"></div>
+          <div><label style="font-size:0.8rem;font-weight:700;">Tier</label><select id="wsTierSelect" class="ws-select"><option value="mixed">Mixed (Foundation &amp; Higher)</option><option value="foundation">Foundation</option><option value="higher">Higher / Separate</option></select></div>
+          <div><label style="font-size:0.8rem;font-weight:700;">Length</label><select id="wsLengthSelect" class="ws-select"><option value="short">Short Starter (~15 marks)</option><option value="medium" selected>Full Lesson (~30 marks)</option><option value="long">Extended Homework (~45 marks)</option></select></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.9rem;margin-bottom:0.95rem;font-size:0.88rem;font-weight:600;">
+          <label><input type="checkbox" id="wsIncKeywords" checked> Key Word Match-Up</label>
+          <label><input type="checkbox" id="wsIncApply" checked> Application Scenarios</label>
+          <label><input type="checkbox" id="wsIncMaths" checked> Procedural Data &amp; % Change Table</label>
+          <label><input type="checkbox" id="wsIncExam" checked> AQA Extended Exam Questions</label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:0.9rem;">
+          <button class="btn" id="wsRefreshBtn">🎲 Refresh Qs / Generate New</button>
+          <button class="btn btn-accent" id="wsPrintSheetBtn">🖨️ Print / Save Worksheet (PDF)</button>
+          <button class="btn btn-accent" id="wsPrintMsBtn">🖨️ Print / Save Mark Scheme (PDF)</button>
+          <button class="btn btn-secondary" id="wsWordSheetBtn">📄 Export Worksheet (.doc)</button>
+          <button class="btn btn-secondary" id="wsWordMsBtn">📄 Export Mark Scheme (.doc)</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn btn-sm" id="wsViewStudentBtn">📋 Preview: Student Worksheet</button>
+          <button class="btn btn-secondary btn-sm" id="wsViewMsBtn">✅ Preview: Mark Scheme</button>
+        </div>
+      </div>
+    </div>
+    <div id="wsPreviewContainer" class="ws-sheet"></div>
+  </section>
+</main>
+
+<script>
+// ========== UTILITIES & AUDIO/VISUAL FEEDBACK ==========
+function fisherYatesShuffle(arr) {
+  const c = arr.slice();
+  for (let i = c.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [c[i], c[j]] = [c[j], c[i]];
+  }
+  return c;
+}
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+const appState = { soundEnabled: true, projectorMode: false, tierFilter: 'all', activeTab: 'flashcards', walkthroughMode: false };
+(function(){
+  const saved = localStorage.getItem('stRomeroTheme') || 'light';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeToggleBtn').textContent = saved === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+})();
+document.getElementById('themeToggleBtn').addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('stRomeroTheme', next);
+  document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+});
+document.getElementById('soundToggleBtn').addEventListener('click', e => {
+  appState.soundEnabled = !appState.soundEnabled;
+  e.target.textContent = appState.soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: Muted';
+  e.target.classList.toggle('active', appState.soundEnabled);
+});
+function syncStickyTabOffset() {
+  const hdr = document.querySelector('.app-header');
+  const nav = document.querySelector('.tab-nav');
+  if (hdr && nav) nav.style.top = hdr.offsetHeight + 'px';
+}
+window.addEventListener('resize', syncStickyTabOffset);
+
+const projectorToggleBtn = document.getElementById('projectorToggleBtn');
+projectorToggleBtn.addEventListener('click', () => {
+  appState.projectorMode = !appState.projectorMode;
+  document.documentElement.classList.toggle('projector-mode', appState.projectorMode);
+  document.body.classList.toggle('projector-mode', appState.projectorMode);
+  projectorToggleBtn.classList.toggle('active', appState.projectorMode);
+  projectorToggleBtn.textContent = appState.projectorMode ? '📽️ Projector: ON' : '📽️ Projector';
+  syncStickyTabOffset();
+  if (appState.activeTab === 'lab') resizeSimCanvas();
+});
+document.getElementById('globalTierSelect').addEventListener('change', e => {
+  appState.tierFilter = e.target.value;
+  renderFlashcards(); renderScenarioNav(); renderCurrentScenario(); renderExamQuestions();
+});
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.getAttribute('data-tab');
+    appState.activeTab = t;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + t));
+    if (t === 'lab') resizeSimCanvas();
+  });
+});
+
+let audioCtx = null;
+function getAudioCtx() {
+  if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playSuccessSound() {
+  if (!appState.soundEnabled) return;
+  const ctx = getAudioCtx(); if (!ctx) return;
+  const now = ctx.currentTime;
+  [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.085);
+    g.gain.setValueAtTime(0.001, now + i * 0.085);
+    g.gain.exponentialRampToValueAtTime(0.18, now + i * 0.085 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.34);
+    o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.085); o.stop(now + i * 0.085 + 0.36);
+  });
+}
+function playErrorAlarm() {
+  if (!appState.soundEnabled) return;
+  const ctx = getAudioCtx(); if (!ctx) return;
+  const now = ctx.currentTime;
+  [0, 0.19].forEach((off, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(i === 0 ? 220 : 175, now + off);
+    g.gain.setValueAtTime(0.001, now + off); g.gain.linearRampToValueAtTime(0.13, now + off + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.16);
+    o.connect(g); g.connect(ctx.destination); o.start(now + off); o.stop(now + off + 0.17);
+  });
+}
+function triggerRedFlash() {
+  const el = document.getElementById('redFlashOverlay');
+  el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 240);
+  setTimeout(()=>el.classList.add('flash'), 320); setTimeout(()=>el.classList.remove('flash'), 540);
+}
+const fwCanvas = document.getElementById('fireworksCanvas'), fwCtx = fwCanvas.getContext('2d');
+let fwParts = [], fwRun = false;
+function resizeFw(){ fwCanvas.width = innerWidth; fwCanvas.height = innerHeight; }
+addEventListener('resize', resizeFw); resizeFw();
+function launchFireworks() {
+  const cols = ['#22c55e','#10b981','#fbbf24','#38bdf8','#f472b6','#a78bfa','#fff'];
+  for (let b = 0; b < 4; b++) {
+    const cx = fwCanvas.width * (0.2 + 0.6 * Math.random()), cy = fwCanvas.height * (0.18 + 0.4 * Math.random());
+    for (let i = 0; i < 38; i++) {
+      const a = Math.PI * 2 * i / 38 + (Math.random() - 0.5) * 0.25, sp = 2.5 + Math.random() * 6;
+      fwParts.push({ x: cx, y: cy, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - 1, a: 1, d: 0.015 + Math.random()*0.014, s: 3 + Math.random()*3.5, c: cols[Math.floor(Math.random()*cols.length)] });
+    }
+  }
+  if (!fwRun) { fwRun = true; requestAnimationFrame(animFw); }
+}
+function animFw() {
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  for (let i = fwParts.length - 1; i >= 0; i--) {
+    const p = fwParts[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.vx *= 0.985; p.a -= p.d;
+    if (p.a <= 0) { fwParts.splice(i, 1); continue; }
+    fwCtx.globalAlpha = p.a; fwCtx.fillStyle = p.c; fwCtx.beginPath(); fwCtx.arc(p.x, p.y, p.s, 0, Math.PI*2); fwCtx.fill();
+  }
+  fwCtx.globalAlpha = 1;
+  if (fwParts.length) requestAnimationFrame(animFw); else fwRun = false;
+}
+function celebrateCorrect(){ playSuccessSound(); launchFireworks(); }
+function alertIncorrect(){ playErrorAlarm(); triggerRedFlash(); }
+
+// ========== SECTION 1: 18 FLASHCARDS ==========
+const FLASHCARDS_DATA = [
+  { id:'osmosis', term:'Osmosis', tier:'all', def:'The diffusion (net movement) of water from a dilute solution to a concentrated solution through a partially permeable membrane.', tip:'Always state WATER moves — never say "sugar moves by osmosis" or "solution moves".' },
+  { id:'ppm', term:'Partially Permeable Membrane', tier:'all', def:'A membrane with tiny pores that allows small molecules like water through while blocking larger solute molecules such as sucrose.', tip:'Cell membranes and Visking tubing are partially permeable; cellulose cell walls are fully permeable.' },
+  { id:'dilute', term:'Dilute Solution', tier:'all', def:'A solution containing a high concentration of free water molecules and a low concentration of dissolved solute.', tip:'Distilled water (0.0 mol/dm³) is the most dilute solution used in GCSE practicals.' },
+  { id:'concentrated', term:'Concentrated Solution', tier:'all', def:'A solution with a high concentration of dissolved solute (sugar/salt) and a lower concentration of free water molecules.', tip:'Never write "high to low concentration" without specifying WATER or SOLUTE!' },
+  { id:'gradient', term:'Concentration Gradient', tier:'all', def:'The difference in concentration between two regions. A steeper gradient produces a faster net rate of osmosis.', tip:'Write "down its concentration gradient" — avoid "along" or "across".' },
+  { id:'passive', term:'Passive Process', tier:'all', def:'Movement relying on random thermal kinetic energy of particles that requires NO energy from respiration.', tip:'Contrast with active transport, which requires energy from respiration.' },
+  { id:'turgid', term:'Turgid', tier:'all', def:'A firm, swollen plant cell where water has entered by osmosis, expanding the vacuole and pushing the cell membrane against the strong cell wall.', tip:'Plant cells do not burst in pure water because they have a strong cellulose cell wall.' },
+  { id:'flaccid', term:'Flaccid', tier:'all', def:'A soft, limp plant cell that has lost water by osmosis, lowering internal turgor pressure.', tip:'Flaccid cells cause non-woody plants to wilt.' },
+  { id:'plasmolysis', term:'Plasmolysis (Plasmolysed)', tier:'higher', def:'When a plant cell loses lots of water in a concentrated solution, causing cytoplasm and cell membrane to pull away from the cell wall.', tip:'Never use "plasmolysed" or "flaccid" for animal cells!' },
+  { id:'lysis', term:'Lysis (Bursting)', tier:'all', def:'The bursting of an animal cell (e.g. red blood cell) in pure/dilute water as water enters by osmosis and there is no cell wall.', tip:'State "animal cells have NO cell wall" (never say plant cells have a "thicker" cell wall).' },
+  { id:'crenation', term:'Crenation (Shrinking)', tier:'higher', def:'The shrinking and shrivelling of an animal cell in a concentrated solution as water leaves by osmosis.', tip:'"The animal cell shrinks / gets smaller" is always accepted.' },
+  { id:'isotonic', term:'Isotonic', tier:'higher', def:'A solution with the exact same solute concentration as inside the cell, giving no net water movement and 0% mass change.', tip:'Find it from the x-intercept (0% change in mass) on a potato practical graph.' },
+  { id:'hypotonic', term:'Hypotonic', tier:'higher', def:'An external solution that is more dilute (higher water concentration) than inside the cell, causing net water entry.', tip:'Memory hook: HypO = swells like an O.' },
+  { id:'hypertonic', term:'Hypertonic', tier:'higher', def:'An external solution more concentrated (lower water concentration) than inside the cell, causing net water exit.', tip:'Hypertonic solutions cause plant tissue to lose mass.' },
+  { id:'equilibrium', term:'Equilibrium (No Net Movement)', tier:'all', def:'When water enters and leaves a cell at the exact same rate so there is no overall (net) change in mass.', tip:'Water molecules DO NOT stop moving at equilibrium — movement continues equally both ways.' },
+  { id:'pctchange', term:'Percentage Change in Mass', tier:'all', def:'[(Final mass − Starting mass) ÷ Starting mass] × 100. Allows valid comparison when tissue pieces have different starting masses.', tip:'Do NOT say "to make it a fair test" — always say "pieces had different starting masses".' },
+  { id:'variables', term:'Independent, Dependent & Control Variables', tier:'all', def:'Independent = changed (sugar conc.); Dependent = measured (% mass change); Control = kept constant (temperature, volume, time, dimensions).', tip:'Say "volume of solution" (NOT "amount") for full AQA marks.' },
+  { id:'activetransport', term:'Active Transport (Contrast)', tier:'all', def:'Movement of dissolved solutes (e.g. mineral ions) from low to high concentration against a gradient using energy from respiration.', tip:'Water NEVER moves by active transport — always osmosis.' }
+];
+let fcOrder = FLASHCARDS_DATA.map(c => c.id), fcMastered = new Set(JSON.parse(localStorage.getItem('stRomeroMastered')||'[]')), fcHideMastered = false, fcAllFlipped = false;
+function renderFlashcards() {
+  const q = (document.getElementById('fcSearchInput').value||'').toLowerCase().trim();
+  const visible = fcOrder.map(id => FLASHCARDS_DATA.find(c=>c.id===id)).filter(c => {
+    if (appState.tierFilter === 'foundation' && c.tier === 'higher') return false;
+    if (fcHideMastered && fcMastered.has(c.id)) return false;
+    if (q && !(c.term.toLowerCase().includes(q) || c.def.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const totalT = FLASHCARDS_DATA.filter(c => !(appState.tierFilter==='foundation' && c.tier==='higher')).length;
+  const mastT = FLASHCARDS_DATA.filter(c => !(appState.tierFilter==='foundation' && c.tier==='higher') && fcMastered.has(c.id)).length;
+  document.getElementById('fcProgressLabel').textContent = `Mastered: ${mastT} / ${totalT}`;
+  document.getElementById('fcProgressBar').style.width = totalT ? `${Math.round(mastT/totalT*100)}%` : '0%';
+  const grid = document.getElementById('flashcardGrid');
+  grid.innerHTML = visible.map(c => {
+    const m = fcMastered.has(c.id);
+    return `<div class="fc-scene"><div class="fc-card ${m?'mastered':''} ${fcAllFlipped?'flipped':''}">
+      <div class="fc-face fc-front">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="badge ${c.tier==='higher'?'badge-higher':'badge-all'}">${c.tier==='higher'?'Higher / Sep':'Trilogy & Sep'}</span><span style="font-size:0.75rem;font-weight:700;color:${m?'var(--primary)':'var(--text-muted)'};">${m?'✓ Mastered':'Click to flip'}</span></div>
+        <div class="fc-term">${escapeHtml(c.term)}</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);text-align:center;">Tap to reveal definition &amp; exam tip ↻</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div><div style="font-weight:800;font-size:0.9rem;color:var(--primary-dark);">${escapeHtml(c.term)}</div><p class="fc-def">${escapeHtml(c.def)}</p><div class="fc-tip">💡 ${escapeHtml(c.tip)}</div></div>
+        <button class="fc-master-btn ${m?'is-mastered':''}" data-mid="${c.id}">${m?'✓ Mastered':'Mark Mastered'}</button>
+      </div>
+    </div></div>`;
+  }).join('') || '<div class="card" style="grid-column:1/-1;text-align:center;">No cards match filter.</div>';
+  grid.querySelectorAll('.fc-scene').forEach(sc => sc.addEventListener('click', e => { if (!e.target.closest('.fc-master-btn')) sc.querySelector('.fc-card').classList.toggle('flipped'); }));
+  grid.querySelectorAll('.fc-master-btn').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); const id = b.getAttribute('data-mid');
+    if (fcMastered.has(id)) fcMastered.delete(id); else fcMastered.add(id);
+    localStorage.setItem('stRomeroMastered', JSON.stringify([...fcMastered])); renderFlashcards();
+  }));
+}
+document.getElementById('fcShuffleBtn').addEventListener('click', ()=>{ fcOrder = fisherYatesShuffle(fcOrder); renderFlashcards(); });
+document.getElementById('fcFlipAllBtn').addEventListener('click', e=>{ fcAllFlipped=!fcAllFlipped; e.target.textContent=fcAllFlipped?'🔄 Unflip All':'🔄 Flip All'; renderFlashcards(); });
+document.getElementById('fcHideMasteredBtn').addEventListener('click', e=>{ fcHideMastered=!fcHideMastered; e.target.textContent=fcHideMastered?'👁️ Hide Mastered: ON':'👁️ Hide Mastered: OFF'; renderFlashcards(); });
+document.getElementById('fcResetMasteredBtn').addEventListener('click', ()=>{ fcMastered.clear(); localStorage.setItem('stRomeroMastered','[]'); renderFlashcards(); });
+document.getElementById('fcSearchInput').addEventListener('input', renderFlashcards);
+
+// ========== SECTION 2: INTERACTIVE LAB ==========
+document.getElementById('labModeABtn').addEventListener('click', ()=>{ document.getElementById('labModeA').style.display='block'; document.getElementById('labModeB').style.display='none'; document.getElementById('labModeABtn').classList.remove('btn-secondary'); document.getElementById('labModeBBtn').classList.add('btn-secondary'); resizeSimCanvas(); });
+document.getElementById('labModeBBtn').addEventListener('click', ()=>{ document.getElementById('labModeA').style.display='none'; document.getElementById('labModeB').style.display='block'; document.getElementById('labModeBBtn').classList.remove('btn-secondary'); document.getElementById('labModeABtn').classList.add('btn-secondary'); updateCellComparison(); renderPracticalGraph(); });
+
+const molCanvas = document.getElementById('molCanvas'), molCtx = molCanvas.getContext('2d');
+const rateCanvas = document.getElementById('rateGraphCanvas'), rateCtx = rateCanvas.getContext('2d');
+const sim = { paused:false, grad:60, temp:25, area:70, thick:14, perm:80, waters:[], solutes:[], events:[], hist:new Array(60).fill(0), lastSample:performance.now(), netRate:0 };
+
+function resizeSimCanvas(){ const w = molCanvas.parentElement; if(w && w.clientWidth > 100){ molCanvas.width = Math.min(800, w.clientWidth); molCanvas.height = 390; } }
+function getMemGeom(){
+  const W=molCanvas.width, H=molCanvas.height, th=sim.thick, xL=W/2-th/2, xR=W/2+th/2;
+  const aH=(sim.area/100)*(H-54), aT=(H-aH)/2, aB=aT+aH, den=sim.temp>70;
+  const pCnt = sim.perm===0 ? 0 : Math.max(2, Math.round((sim.area/100)*(sim.perm/100)*10));
+  const pores=[];
+  if(pCnt>0){ const gap=aH/(pCnt+1), ph=den?14:Math.max(4,4+(sim.perm/100)*5.5); for(let i=1;i<=pCnt;i++){ const cy=aT+gap*i; pores.push({y1:cy-ph,y2:cy+ph}); } }
+  return {W,H,th,xL,xR,aT,aB,pores,den};
+}
+function initSimParticles(){
+  const g=getMemGeom(), totW=126, fL=0.5+(sim.grad/100)*0.30, lW=Math.round(totW*fL), rW=totW-lW;
+  const lS=Math.max(0,Math.round(20*(1-sim.grad/100))), rS=Math.max(0,Math.round(20*(1+sim.grad/100)));
+  const sp=0.7+(sim.temp/25)*1.1;
+  sim.waters=[]; sim.solutes=[]; sim.events=[];
+  for(let i=0;i<lW;i++){ const a=Math.random()*6.28; sim.waters.push({x:14+Math.random()*(g.xL-24),y:34+Math.random()*(g.H-50),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:4,side:-1}); }
+  for(let i=0;i<rW;i++){ const a=Math.random()*6.28; sim.waters.push({x:g.xR+10+Math.random()*(g.W-g.xR-24),y:34+Math.random()*(g.H-50),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:4,side:1}); }
+  for(let i=0;i<lS;i++){ const a=Math.random()*6.28; sim.solutes.push({x:18+Math.random()*(g.xL-34),y:38+Math.random()*(g.H-58),vx:Math.cos(a)*sp*0.45,vy:Math.sin(a)*sp*0.45,r:9}); }
+  for(let i=0;i<rS;i++){ const a=Math.random()*6.28; sim.solutes.push({x:g.xR+16+Math.random()*(g.W-g.xR-34),y:38+Math.random()*(g.H-58),vx:Math.cos(a)*sp*0.45,vy:Math.sin(a)*sp*0.45,r:9}); }
+}
+function updateSimUI(){
+  document.getElementById('valGrad').textContent = sim.grad===0?'0% (Isotonic)':(sim.grad>0?`+${sim.grad}% (Right conc.)`:`${sim.grad}% (Left conc.)`);
+  document.getElementById('valTemp').textContent = sim.temp>70?`${sim.temp}°C ⚠️ DENATURED`:`${sim.temp} °C`;
+  document.getElementById('valArea').textContent = `${sim.area}%`;
+  document.getElementById('valThick').textContent = `${sim.thick} px`;
+  document.getElementById('valPerm').textContent = sim.perm===0?'0% (Waterproof)':`${sim.perm}%`;
+  const box = document.getElementById('simLiveExplain');
+  if(sim.temp>70){ box.className='live-explain denatured'; box.innerHTML=`<strong>⚠️ Membrane Damaged (${sim.temp}°C):</strong> High heat denatures membrane proteins/structure so it becomes leaky and solute crosses freely — osmosis fails (just like boiled potato/carrot).`; }
+  else if(sim.perm===0){ box.className='live-explain'; box.innerHTML=`<strong>Waterproof Barrier (0%):</strong> Like a waxy cuticle on a pepper or dandelion outer stem, water cannot cross. Rate = 0.`; }
+  else if(sim.grad===0){ box.className='live-explain'; box.innerHTML=`<strong>Isotonic Equilibrium:</strong> Water still moves randomly both ways, but Left→Right = Right→Left, so there is <strong>no net movement</strong>.`; }
+  else { box.className='live-explain'; box.innerHTML=`<strong>Active Osmosis:</strong> Net movement of water from the dilute ${sim.grad>0?'Left':'Right'} side to the more concentrated ${sim.grad>0?'Right':'Left'} side through the partially permeable membrane. Large solute molecules cannot fit through the pores.`; }
+}
+function applySimPreset(p){
+  const map={standard:[60,25,70,14,80],isotonic:[0,25,70,14,80],waxy:[70,25,70,20,0],boiled:[70,85,80,14,100],fast:[100,55,100,8,100]};
+  [sim.grad,sim.temp,sim.area,sim.thick,sim.perm] = map[p];
+  ['slGrad','slTemp','slArea','slThick','slPerm'].forEach((id,i)=>document.getElementById(id).value=map[p][i]);
+  updateSimUI(); initSimParticles();
+}
+['slGrad','slTemp','slArea','slThick','slPerm'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{
+  const pg=sim.grad;
+  sim.grad=+document.getElementById('slGrad').value; sim.temp=+document.getElementById('slTemp').value;
+  sim.area=+document.getElementById('slArea').value; sim.thick=+document.getElementById('slThick').value; sim.perm=+document.getElementById('slPerm').value;
+  updateSimUI(); if(pg!==sim.grad) initSimParticles();
+}));
+document.getElementById('simPauseBtn').addEventListener('click', e=>{ sim.paused=!sim.paused; e.target.textContent=sim.paused?'▶ Resume':'⏸️ Pause'; });
+document.getElementById('simResetBtn').addEventListener('click', ()=>applySimPreset('standard'));
+
+function inPore(y, pores){ for(let i=0;i<pores.length;i++) if(y>=pores[i].y1 && y<=pores[i].y2) return true; return false; }
+function stepSim(now){
+  requestAnimationFrame(stepSim);
+  if(appState.activeTab!=='lab' || document.getElementById('labModeA').style.display==='none') return;
+  const g=getMemGeom(), dark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(!sim.paused){
+    const tSp=0.65+(sim.temp/25)*1.15, drag=Math.max(0.28,1-(sim.thick-8)/50);
+    for(const p of sim.waters){
+      const cs=Math.hypot(p.vx,p.vy)||1, ns=(tSp-cs)*0.08+cs; p.vx=p.vx/cs*ns; p.vy=p.vy/cs*ns;
+      const px=p.x, mf=(p.x>=g.xL&&p.x<=g.xR)?drag:1; p.x+=p.vx*mf; p.y+=p.vy*mf;
+      if(p.x<p.r+4){p.x=p.r+4;p.vx=Math.abs(p.vx);} if(p.x>g.W-p.r-4){p.x=g.W-p.r-4;p.vx=-Math.abs(p.vx);}
+      if(p.y<30+p.r){p.y=30+p.r;p.vy=Math.abs(p.vy);} if(p.y>g.H-p.r-6){p.y=g.H-p.r-6;p.vy=-Math.abs(p.vy);}
+      const eL=px<g.xL&&p.x+p.r>=g.xL, eR=px>g.xR&&p.x-p.r<=g.xR;
+      if((eL||eR)&&!inPore(p.y,g.pores)){ if(eL){p.x=g.xL-p.r-0.5;p.vx=-Math.abs(p.vx);} else {p.x=g.xR+p.r+0.5;p.vx=Math.abs(p.vx);} }
+      if(p.side===-1 && p.x>g.xR+2){ p.side=1; sim.events.push({t:now,d:1}); if(sim.grad!==0&&!g.den){p.x=12+Math.random()*22;p.side=-1;} }
+      else if(p.side===1 && p.x<g.xL-2){ p.side=-1; sim.events.push({t:now,d:-1}); if(sim.grad!==0&&!g.den){p.x=g.W-12-Math.random()*22;p.side=1;} }
+    }
+    for(const s of sim.solutes){
+      const cs=Math.hypot(s.vx,s.vy)||1, ns=(tSp*0.42-cs)*0.08+cs; s.vx=s.vx/cs*ns; s.vy=s.vy/cs*ns;
+      const px=s.x; s.x+=s.vx; s.y+=s.vy;
+      if(s.x<s.r+4){s.x=s.r+4;s.vx=Math.abs(s.vx);} if(s.x>g.W-s.r-4){s.x=g.W-s.r-4;s.vx=-Math.abs(s.vx);}
+      if(s.y<30+s.r){s.y=30+s.r;s.vy=Math.abs(s.vy);} if(s.y>g.H-s.r-6){s.y=g.H-s.r-6;s.vy=-Math.abs(s.vy);}
+      if(!g.den){ if(px<=g.xL&&s.x+s.r>=g.xL){s.x=g.xL-s.r-1;s.vx=-Math.abs(s.vx);} else if(px>=g.xR&&s.x-s.r<=g.xR){s.x=g.xR+s.r+1;s.vx=Math.abs(s.vx);} }
+    }
+    sim.events=sim.events.filter(ev=>now-ev.t<=3000);
+  }
+  if(now-sim.lastSample>260){
+    sim.lastSample=now; let lr=0,rl=0; sim.events.forEach(e=>e.d===1?lr++:rl++);
+    const net=(lr-rl)/3; sim.netRate=net; sim.hist.push(g.den?0:net); if(sim.hist.length>60) sim.hist.shift();
+    document.getElementById('metricCrossings').textContent=`L→R: ${lr} | R→L: ${rl}`;
+    document.getElementById('metricNetDir').textContent=g.den?'Membrane Leaky ⚠️':(sim.perm===0||(sim.grad===0&&Math.abs(net)<0.4)?'No Net Flow ↔':(net>=0?'Left → Right ➔':'⬅ Right → Left'));
+    document.getElementById('metricRateVal').textContent=g.den?'Invalid':`${Math.abs(net).toFixed(1)} units/s`;
+    document.getElementById('gaugeBadge').textContent=g.den?'Denatured':(sim.perm===0?'Blocked':(sim.grad===0?'Equilibrium':(Math.abs(net)>4.5?'Fast':'Active')));
+    rateCtx.clearRect(0,0,rateCanvas.width,rateCanvas.height);
+    const mY=rateCanvas.height/2; rateCtx.strokeStyle=dark?'#2b4c37':'#cbd5e1'; rateCtx.setLineDash([4,4]); rateCtx.beginPath(); rateCtx.moveTo(0,mY); rateCtx.lineTo(rateCanvas.width,mY); rateCtx.stroke(); rateCtx.setLineDash([]);
+    rateCtx.strokeStyle='#15803d'; rateCtx.lineWidth=2.5; rateCtx.beginPath();
+    sim.hist.forEach((v,i)=>{ const x=10+(i/59)*(rateCanvas.width-20), y=mY-(Math.max(-12,Math.min(12,v))/12)*(rateCanvas.height*0.42); i?rateCtx.lineTo(x,y):rateCtx.moveTo(x,y); });
+    rateCtx.stroke();
+  }
+  molCtx.clearRect(0,0,g.W,g.H);
+  molCtx.fillStyle=dark?'#e8f5ec':'#14291b'; molCtx.font='bold 12px system-ui';
+  molCtx.textAlign='left'; molCtx.fillText(sim.grad===0?'LEFT: Isotonic':(sim.grad>0?'LEFT: Dilute (High Water)':'LEFT: Concentrated'),12,20);
+  molCtx.textAlign='right'; molCtx.fillText(sim.grad===0?'RIGHT: Isotonic':(sim.grad>0?'RIGHT: Concentrated':'RIGHT: Dilute (High Water)'),g.W-12,20);
+  molCtx.fillStyle=dark?'#334155':'#94a3b8';
+  if(g.aT>26){ molCtx.fillRect(g.xL,26,g.th,g.aT-26); molCtx.fillRect(g.xL,g.aB,g.th,g.H-g.aB); }
+  molCtx.fillStyle=g.den?'#dc2626':(sim.perm===0?'#78716c':'#15803d');
+  let cy=Math.max(26,g.aT); for(const pr of g.pores){ if(pr.y1>cy) molCtx.fillRect(g.xL,cy,g.th,pr.y1-cy); cy=Math.max(cy,pr.y2); }
+  if(cy<g.aB) molCtx.fillRect(g.xL,cy,g.th,g.aB-cy);
+  for(const p of sim.waters){ molCtx.beginPath(); molCtx.arc(p.x,p.y,p.r,0,6.28); molCtx.fillStyle='#3b82f6'; molCtx.fill(); }
+  for(const s of sim.solutes){ molCtx.beginPath(); molCtx.arc(s.x,s.y,s.r,0,6.28); molCtx.fillStyle='#f59e0b'; molCtx.fill(); molCtx.strokeStyle='#b45309'; molCtx.lineWidth=1.5; molCtx.stroke(); }
+  if(!g.den && sim.perm>0 && sim.grad!==0){
+    const d=sim.grad>0?1:-1, ay=g.H-24, cx=g.W/2;
+    molCtx.fillStyle=dark?'rgba(19,35,25,0.85)':'rgba(255,255,255,0.9)'; molCtx.strokeStyle='#15803d'; molCtx.lineWidth=1.5;
+    molCtx.fillRect(cx-95,ay-13,190,26); molCtx.strokeRect(cx-95,ay-13,190,26);
+    molCtx.strokeStyle='#2563eb'; molCtx.fillStyle='#2563eb'; molCtx.lineWidth=3;
+    molCtx.beginPath(); molCtx.moveTo(cx-d*48,ay); molCtx.lineTo(cx+d*48,ay); molCtx.stroke();
+    molCtx.beginPath(); molCtx.moveTo(cx+d*56,ay); molCtx.lineTo(cx+d*42,ay-7); molCtx.lineTo(cx+d*42,ay+7); molCtx.fill();
+  }
+}
+
+// Mode B: Plant vs Animal Cell & Mini Potato Practical
+function updateCellComparison(){
+  const c = parseFloat(document.getElementById('cellConcSlider').value);
+  const hypo=c<0.25, iso=c>=0.25&&c<=0.35;
+  document.getElementById('cellConcReadout').textContent = `${c.toFixed(2)} mol/dm³ (${iso?'Isotonic':hypo?'Dilute / Hypotonic':'Concentrated / Hypertonic'})`;
+  const aSvg=document.getElementById('animalCellSvg'), pSvg=document.getElementById('plantCellSvg');
+  const aP=document.getElementById('animalStatusPill'), pP=document.getElementById('plantStatusPill');
+  const aD=document.getElementById('animalStatusDesc'), pD=document.getElementById('plantStatusDesc');
+  if(c<=0.10){
+    aSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#e0f2fe"/><circle cx="140" cy="94" r="50" fill="#fca5a5" opacity="0.45" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 6"/><text x="140" y="98" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">LYSIS (BURST!)</text><text x="140" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">No cell wall</text>`;
+    aP.textContent='Lysis (Burst)'; aD.textContent='Water enters rapidly by osmosis; lacking a cell wall, the red blood cell swells and bursts.';
+  } else if(hypo){
+    aSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#e0f2fe"/><circle cx="140" cy="94" r="46" fill="#ef4444" stroke="#991b1b" stroke-width="3"/><text x="140" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Net H₂O IN</text><text x="140" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Swollen</text>`;
+    aP.textContent='Swollen'; aD.textContent='Water enters by osmosis from the dilute solution; cell swells.';
+  } else if(iso){
+    aSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#f0fdf4"/><ellipse cx="140" cy="94" rx="40" ry="36" fill="#dc2626" stroke="#991b1b" stroke-width="2.5"/><ellipse cx="140" cy="94" rx="16" ry="14" fill="#991b1b" opacity="0.55"/><text x="140" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Equilibrium (No Net Flow)</text>`;
+    aP.textContent='Normal (Isotonic)'; aD.textContent='Water enters and leaves at equal rates; normal biconcave shape.';
+  } else {
+    aSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#fef3c7"/><g transform="translate(140,94) scale(0.76)"><path d="M0,-42 L10,-28 L28,-34 L26,-16 L44,-8 L30,8 L38,26 L18,26 L10,44 L-6,30 L-26,38 L-24,18 L-44,10 L-28,-6 L-36,-24 L-16,-24 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/></g><text x="140" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Net H₂O OUT</text><text x="140" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Shrunken / Crenated</text>`;
+    aP.textContent='Shrunken (Crenated)'; aD.textContent='Water leaves by osmosis into the concentrated solution; cell shrinks.';
+  }
+  if(hypo){
+    pSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#e0f2fe"/><rect x="46" y="34" width="188" height="112" rx="16" fill="#86efac" stroke="#14532d" stroke-width="6"/><rect x="62" y="48" width="156" height="84" rx="20" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/><text x="140" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">Swollen Vacuole</text><text x="140" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">Strong cellulose wall stops bursting</text>`;
+    pP.textContent='Turgid (Does Not Burst)'; pD.textContent='Water enters by osmosis; vacuole expands and pushes membrane firmly against strong cell wall.';
+  } else if(iso){
+    pSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#f0fdf4"/><rect x="50" y="36" width="180" height="108" rx="15" fill="#86efac" stroke="#14532d" stroke-width="6"/><rect x="78" y="56" width="124" height="68" rx="16" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/><text x="140" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">Normal Vacuole</text>`;
+    pP.textContent='Normal (Isotonic)'; pD.textContent='No net water movement; cell remains intact with normal vacuole.';
+  } else if(c<=0.60){
+    pSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#fef3c7"/><rect x="50" y="36" width="180" height="108" rx="15" fill="#f1f5f9" stroke="#14532d" stroke-width="6"/><rect x="64" y="48" width="152" height="84" rx="14" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/><rect x="94" y="66" width="92" height="48" rx="12" fill="#7dd3fc"/><text x="140" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">Loss of turgor (Limp)</text>`;
+    pP.textContent='Flaccid'; pD.textContent='Water leaves by osmosis; vacuole shrinks and cell becomes soft/flaccid.';
+  } else {
+    pSvg.innerHTML=`<rect width="280" height="180" rx="12" fill="#fef3c7"/><rect x="50" y="36" width="180" height="108" rx="15" fill="#fef08a" stroke="#14532d" stroke-width="6"/><path d="M90,56 Q140,66 190,56 Q178,90 190,124 Q140,114 90,124 Q102,90 90,56 Z" fill="#86efac" stroke="#15803d" stroke-width="2.5"/><ellipse cx="140" cy="90" rx="26" ry="16" fill="#38bdf8"/><text x="140" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">Membrane pulled away from cell wall</text>`;
+    pP.textContent='Plasmolysed'; pD.textContent='Severe water loss by osmosis pulls cytoplasm and cell membrane away from the rigid cell wall.';
+  }
+}
+document.getElementById('cellConcSlider').addEventListener('input', updateCellComparison);
+
+const PRAC_CONCS=[0.0,0.2,0.4,0.6,0.8]; let pracRes={};
+function renderPracBtns(){
+  document.getElementById('pracStepButtons').innerHTML = PRAC_CONCS.map(c=>`<button class="btn btn-sm ${pracRes[c]?'':'btn-secondary'}" onclick="runPotato(${c})">${c.toFixed(1)} mol/dm³ ${pracRes[c]?'✓':''}</button>`).join('');
+}
+function runPotato(c){
+  const b=document.getElementById('pracBoiledToggle').checked;
+  const s=+(2.4+Math.random()*0.35).toFixed(2);
+  const p=b?+((Math.random()-0.5)*0.8).toFixed(1):+((0.34-c)*42+(Math.random()-0.5)*1.4).toFixed(1);
+  const e=+(s*(1+p/100)).toFixed(2), d=+(e-s).toFixed(2), ep=+((d/s)*100).toFixed(1);
+  pracRes[c]={s,e,d,p:ep}; renderPracBtns(); renderPracTable(); renderPracticalGraph();
+}
+function fitLine(){
+  const pts=PRAC_CONCS.filter(c=>pracRes[c]).map(c=>({x:c,y:pracRes[c].p})); if(pts.length<2) return null;
+  let sx=0,sy=0,sxy=0,sxx=0; pts.forEach(p=>{sx+=p.x;sy+=p.y;sxy+=p.x*p.y;sxx+=p.x*p.x;});
+  const n=pts.length, m=(n*sxy-sx*sy)/((n*sxx-sx*sx)||1), b=(sy-m*sx)/n; return {m,b,xInt:m?-b/m:0};
+}
+function renderPracTable(){
+  document.getElementById('pracTableBody').innerHTML=PRAC_CONCS.map(c=>{
+    const r=pracRes[c]; if(!r) return `<tr><td>${c.toFixed(1)}</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`;
+    return `<tr><td><strong>${c.toFixed(1)}</strong></td><td>${r.s.toFixed(2)}</td><td>${r.e.toFixed(2)}</td><td>${r.d>0?'+':''}${r.d.toFixed(2)}</td><td style="font-weight:800;color:${r.p>0.5?'var(--success)':r.p<-0.5?'var(--danger)':'var(--text)'}">${r.p>0?'+':''}${r.p.toFixed(1)}%</td></tr>`;
+  }).join('');
+  const cnt=Object.keys(pracRes).length, box=document.getElementById('pracSummaryBox'), b=document.getElementById('pracBoiledToggle').checked;
+  if(!cnt){ box.className='live-explain'; box.innerHTML='Test concentrations above to collect data and plot the line of best fit.'; }
+  else if(b){ box.className='live-explain denatured'; box.innerHTML='<strong>Boiled Tissue:</strong> ~0% change at all concentrations because boiling damaged the partially permeable cell membranes.'; }
+  else if(cnt>=3){ const r=fitLine(); box.className='live-explain'; box.innerHTML=`<strong>Isotonic X-Intercept:</strong> Line of best fit crosses 0% change at <strong>${r.xInt.toFixed(2)} mol/dm³</strong> (internal potato cell concentration).`; }
+  else { box.className='live-explain'; box.innerHTML=`Collected ${cnt}/5 points. Test at least 3 to plot the line of best fit.`; }
+}
+function renderPracticalGraph(){
+  const W=420,H=270,pL=48,pR=18,pT=16,pB=40, xm=x=>pL+(x/0.8)*(W-pL-pR), ym=y=>pT+((25-y)/50)*(H-pT-pB);
+  let h=`<rect width="${W}" height="${H}" rx="10" fill="#fff"/>`;
+  for(let y=-25;y<=25;y+=5){ const py=ym(y); h+=`<line x1="${pL}" y1="${py}" x2="${W-pR}" y2="${py}" stroke="${y===0?'#14532d':'#e2e8f0'}" stroke-width="${y===0?1.8:1}"/>`; if(y%10===0||y===0) h+=`<text x="${pL-6}" y="${py+4}" text-anchor="end" font-size="10" fill="#334155">${y}</text>`; }
+  for(let x=0;x<=0.81;x+=0.2){ const px=xm(x); h+=`<line x1="${px}" y1="${pT}" x2="${px}" y2="${H-pB}" stroke="#e2e8f0"/><text x="${px}" y="${H-pB+14}" text-anchor="middle" font-size="10" fill="#334155">${x.toFixed(1)}</text>`; }
+  h+=`<line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H-pB}" stroke="#14532d" stroke-width="1.8"/><text x="${W/2+10}" y="${H-8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532d">Sugar Conc. (mol/dm³)</text>`;
+  const pts=PRAC_CONCS.filter(c=>pracRes[c]).map(c=>({x:c,y:pracRes[c].p}));
+  if(pts.length>=2){
+    const r=fitLine(), y0=Math.max(-25,Math.min(25,r.b)), y1=Math.max(-25,Math.min(25,r.m*0.8+r.b));
+    h+=`<line x1="${xm(0)}" y1="${ym(y0)}" x2="${xm(0.8)}" y2="${ym(y1)}" stroke="#15803d" stroke-width="2.4"/>`;
+    if(!document.getElementById('pracBoiledToggle').checked && r.xInt>0.05 && r.xInt<0.78){
+      const ix=xm(r.xInt), iy=ym(0);
+      h+=`<circle cx="${ix}" cy="${iy}" r="5.5" fill="#f59e0b" stroke="#92400e" stroke-width="2"/><text x="${Math.min(ix+45,W-55)}" y="${iy-10}" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">≈${r.xInt.toFixed(2)}</text>`;
+    }
+  }
+  pts.forEach(p=>{ const px=xm(p.x), py=ym(Math.max(-25,Math.min(25,p.y))); h+=`<path d="M${px-4},${py-4} L${px+4},${py+4} M${px+4},${py-4} L${px-4},${py+4}" stroke="#1d4ed8" stroke-width="2.4"/>`; });
+  document.getElementById('pracGraphSvg').innerHTML=h;
+}
+document.getElementById('pracRunAllBtn').addEventListener('click',()=>{ pracRes={}; PRAC_CONCS.forEach(c=>runPotato(c)); });
+document.getElementById('pracResetBtn').addEventListener('click',()=>{ pracRes={}; renderPracBtns(); renderPracTable(); renderPracticalGraph(); });
+document.getElementById('pracBoiledToggle').addEventListener('change',()=>{ pracRes={}; renderPracBtns(); renderPracTable(); renderPracticalGraph(); });
+
+// ========== SECTION 3: APPLY YOUR KNOWLEDGE (14 SCENARIOS) ==========
+const APPLY_SCENARIOS = [
+  { id:'s1', title:'1. Potato Cylinders in Sugar', tier:'all', type:'cloze', badge:'Cloze Drop-Down',
+    context:'Identical 3.0 g potato cylinders are placed in 0.0 mol/dm³ distilled water (Beaker A) and 0.8 mol/dm³ sugar solution (Beaker B) for 1 hour.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><rect x="20" y="32" width="90" height="82" rx="6" fill="#dbeafe" stroke="#334155" stroke-width="2"/><rect x="44" y="58" width="42" height="44" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="2"/><text x="65" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#1d4ed8">A: 0.0 mol/dm³</text><rect x="150" y="32" width="90" height="82" rx="6" fill="#fef3c7" stroke="#334155" stroke-width="2"/><rect x="176" y="64" width="38" height="38" rx="4" fill="#fcd34d" stroke="#92400e" stroke-width="2"/><text x="195" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">B: 0.8 mol/dm³</text></svg>`,
+    prompt:'Complete the scientific prediction:',
+    segments:[{t:'In Beaker A (0.0 mol/dm³), potato mass will '},{b:0},{t:' because '},{b:1},{t:' moves into the cells through the '},{b:2},{t:'. In Beaker B, water exits from a '},{b:3},{t:' solution inside the cell to concentrated sugar outside.'}],
+    blanks:[
+      {c:'increase',o:['increase','decrease','stay identical','drop to zero']},
+      {c:'water',o:['water','sugar','starch','salt solution']},
+      {c:'partially permeable membrane',o:['partially permeable membrane','waxy cuticle','nucleus','ribosomes']},
+      {c:'more dilute',o:['more dilute','more concentrated','hypertonic','solid']}
+    ],
+    ok:'Spot On! Always name WATER moving from dilute to concentrated across a partially permeable membrane.',
+    err:'Only WATER moves by osmosis — never sugar or solution. Pure water is more dilute than potato cell sap, so water enters in A and leaves in B.'
+  },
+  { id:'s2', title:'2. Visking Tubing in 4 Drinks', tier:'all', type:'choice', badge:'Prediction',
+    context:'Four Visking tubing bags each containing 5.0% sugar solution are placed in Drink A (0.1%), Drink B (4.2%), Drink C (6.9%), and Drink D (10.6%) for 20 minutes.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><text x="130" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="#14532d">All bags = 5.0% sugar</text><rect x="14" y="30" width="50" height="84" rx="8" fill="#e0f2fe" stroke="#334155"/><text x="39" y="128" text-anchor="middle" font-size="9" font-weight="700">A:0.1%</text><rect x="74" y="30" width="50" height="84" rx="8" fill="#dbeafe" stroke="#334155"/><text x="99" y="128" text-anchor="middle" font-size="9" font-weight="700">B:4.2%</text><rect x="134" y="30" width="50" height="84" rx="8" fill="#fef3c7" stroke="#334155"/><text x="159" y="128" text-anchor="middle" font-size="9" font-weight="700">C:6.9%</text><rect x="194" y="30" width="50" height="84" rx="8" fill="#fde68a" stroke="#334155"/><text x="219" y="128" text-anchor="middle" font-size="9" font-weight="700">D:10.6%</text></svg>`,
+    prompt:'Which bag has the SMALLEST change in mass and why?',
+    options:[
+      {t:'Drink B (4.2%) — closest to 5.0%, giving the smallest concentration gradient so slowest osmosis.',c:true},
+      {t:'Drink A (0.1%) — least sugar so least sugar diffuses in.',c:false},
+      {t:'Drink C (6.9%) — water cannot leave Visking tubing.',c:false},
+      {t:'Drink D (10.6%) — sugar clogs all membrane pores.',c:false}
+    ],
+    ok:'Spot On! 4.2% is only 0.8% away from 5.0%, creating the shallowest concentration gradient.',
+    err:'Find the smallest concentration difference from 5.0%: Drink B differs by only 0.8%, so the gradient and net water movement are smallest.'
+  },
+  { id:'s3', title:'3. Capillary Tube & Funnel', tier:'all', type:'cloze', badge:'Prediction + Cloze',
+    context:'A funnel sealed with a partially permeable membrane is filled with concentrated sugar solution and placed in pure water.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><rect x="60" y="60" width="140" height="66" rx="6" fill="#dbeafe" stroke="#334155" stroke-width="2"/><rect x="122" y="12" width="16" height="58" fill="#fef08a" stroke="#334155" stroke-width="2"/><path d="M122 70 L90 110 L170 110 L138 70 Z" fill="#fef08a" stroke="#334155" stroke-width="2"/><line x1="90" y1="110" x2="170" y2="110" stroke="#15803d" stroke-width="4" stroke-dasharray="4 3"/><text x="130" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Pure Water Beaker</text></svg>`,
+    prompt:'Predict what happens to the liquid column, and if repeated with DILUTE sugar instead:',
+    segments:[{t:'After 3 hours the liquid level will '},{b:0},{t:' as water enters by '},{b:1},{t:'. Repeating with DILUTE sugar makes the level '},{b:2},{t:' due to a '},{b:3},{t:'.'}],
+    blanks:[
+      {c:'rise',o:['rise','fall','stay unchanged','evaporate']},
+      {c:'osmosis',o:['osmosis','active transport','sugar diffusion','respiration']},
+      {c:'rise more slowly and not as high',o:['rise more slowly and not as high','rise twice as fast','drop below the beaker','freeze']},
+      {c:'smaller concentration gradient',o:['smaller concentration gradient','steeper gradient','thicker membrane','higher temperature']}
+    ],
+    ok:'Spot On! Water enters the funnel by osmosis, raising the level; a dilute solution lowers the gradient.',
+    err:'Pure water moves INTO concentrated sugar solution so the column rises. Dilute sugar gives a smaller gradient, so the rise is slower and lower.'
+  },
+  { id:'s4', title:'4. Red Blood Cell vs. Plant Cell', tier:'all', type:'choice', badge:'AQA Trap',
+    context:'Red blood cells burst (lysis) in pure water, while plant cells swell and become turgid without bursting.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><circle cx="68" cy="70" r="32" fill="#fca5a5" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/><text x="68" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">BURST</text><rect x="148" y="38" width="76" height="64" rx="10" fill="#86efac" stroke="#14532d" stroke-width="5"/><rect x="160" y="48" width="52" height="44" rx="8" fill="#38bdf8"/><text x="186" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Plant (Turgid)</text></svg>`,
+    prompt:'Which answer earns the AQA mark for why plant cells do NOT burst?',
+    options:[
+      {t:'Plant cells have a strong cellulose cell wall (animal cells have no cell wall).',c:true},
+      {t:'Plant cells have a thicker cell wall than animal cells.',c:false},
+      {t:'Plant cell membranes lock shut once full of water.',c:false},
+      {t:'Chloroplasts pump excess water out by active transport.',c:false}
+    ],
+    ok:'Spot On! Never say "thicker cell wall" — animal cells have NO cell wall at all!',
+    err:'Classic AQA trap! Saying "thicker cell wall" loses the mark because it implies animal cells have a cell wall.'
+  },
+  { id:'s5', title:'5. Plant Cell in Strong Sugar', tier:'all', type:'cloze', badge:'Microscopy',
+    context:'An onion cell is moved from distilled water into strong 1.0 mol/dm³ sugar solution for 1 hour.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><rect x="20" y="30" width="90" height="76" rx="10" fill="#86efac" stroke="#14532d" stroke-width="4"/><rect x="30" y="40" width="70" height="56" rx="8" fill="#38bdf8"/><text x="65" y="124" text-anchor="middle" font-size="9.5" font-weight="700">Turgid</text><rect x="150" y="30" width="90" height="76" rx="10" fill="#fef08a" stroke="#14532d" stroke-width="4"/><path d="M168,44 Q195,52 222,44 Q216,68 222,92 Q195,84 168,92 Q174,68 168,44 Z" fill="#86efac" stroke="#15803d" stroke-width="2"/><text x="195" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Plasmolysed</text></svg>`,
+    prompt:'Describe the changes in strong sugar solution:',
+    segments:[{t:'The vacuole becomes '},{b:0},{t:' and the '},{b:1},{t:' pulls away from the cell wall because water moved '},{b:2},{t:' the cell by osmosis.'}],
+    blanks:[
+      {c:'much smaller',o:['much smaller','much larger','burst','green']},
+      {c:'cell membrane and cytoplasm',o:['cell membrane and cytoplasm','cellulose cell wall','nucleus only','starch']},
+      {c:'out of',o:['out of','into','actively up','against']}
+    ],
+    ok:'Spot On! Rigid cell wall stays in place while vacuole shrinks and cell membrane pulls away (plasmolysis).',
+    err:'In strong sugar, water leaves the cell by osmosis so the vacuole shrinks and the cell membrane/cytoplasm pull away from the wall.'
+  },
+  { id:'s6', title:'6. Fruit Salad Turning to Syrup', tier:'all', type:'cloze', badge:'Everyday Context',
+    context:'Dry sugar sprinkled over freshly cut strawberries produces runny sweet syrup after 2 hours.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><path d="M35,66 Q130,136 225,66 Z" fill="#fef3c7" stroke="#334155" stroke-width="2"/><circle cx="95" cy="74" r="16" fill="#f43f5e"/><circle cx="135" cy="76" r="17" fill="#fb923c"/><circle cx="174" cy="74" r="15" fill="#f43f5e"/><text x="130" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">Cut Fruit + Dry Sugar → Syrup</text></svg>`,
+    prompt:'Complete the 4-mark AQA explanation:',
+    segments:[{t:'Dry sugar dissolves in '},{b:0},{t:' on the fruit, making a '},{b:1},{t:' solution outside. Water moves '},{b:2},{t:' fruit cells by osmosis through '},{b:3},{t:'.'}],
+    blanks:[
+      {c:'surface moisture',o:['surface moisture','air bubbles','chlorophyll','starch']},
+      {c:'more concentrated',o:['more concentrated','more dilute','isotonic','pure']},
+      {c:'out of',o:['out of','into','around','above']},
+      {c:'partially permeable membranes',o:['partially permeable membranes','xylem vessels','mitochondria','waxy skins']}
+    ],
+    ok:'Spot On! All 4 marks: sugar dissolves → concentrated external solution → water leaves cells by osmosis → through partially permeable membranes.',
+    err:'Sugar dissolves in surface moisture to form a concentrated external solution, drawing water OUT of fruit cells by osmosis.'
+  },
+  { id:'s7', title:'7. Seashore Lugworms', tier:'all', type:'choice', badge:'Data Graph',
+    context:'Groups of 10 lugworms in salt solutions for 8 hours: 1 AU (+50%), 2 AU (+20%), 3 AU (+2%), 4 AU (−52% anomaly), 5 AU (−50%).',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><line x1="36" y1="70" x2="240" y2="70" stroke="#14532d" stroke-width="1.5"/><line x1="36" y1="20" x2="36" y2="122" stroke="#14532d" stroke-width="1.5"/><line x1="50" y1="26" x2="225" y2="112" stroke="#15803d" stroke-width="2.2"/><circle cx="140" cy="68" r="4" fill="#2563eb"/><circle cx="182" cy="116" r="5" fill="none" stroke="#dc2626" stroke-width="2"/><text x="144" y="60" font-size="9" font-weight="800" fill="#15803d">~3 AU (0%)</text><text x="182" y="132" text-anchor="middle" font-size="9" fill="#dc2626">Anomaly</text></svg>`,
+    prompt:'What is the lugworms’ natural salt concentration, and why did they lose 50% mass at 5 AU?',
+    options:[
+      {t:'~3.0 AU (near 0% change / equilibrium); at 5 AU water leaves lugworms by osmosis into more concentrated salt water.',c:true},
+      {t:'~1.0 AU (highest mass gain); at 5 AU salt diffused out of them.',c:false},
+      {t:'~5.0 AU; at 5 AU they absorbed too much salt by osmosis.',c:false},
+      {t:'~4.0 AU; at 5 AU water entered by active transport.',c:false}
+    ],
+    ok:'Spot On! Natural internal salinity matches 0% mass change (~3.0 AU); in 5 AU water exits by osmosis.',
+    err:'Look for 0% change (equilibrium ≈ 3.0 AU). In hypertonic 5 AU water, water leaves the lugworms by osmosis.'
+  },
+  { id:'s8', title:'8. Curling Dandelion Stem', tier:'higher', type:'cloze', badge:'Higher Context',
+    context:'A split dandelion stem has a waterproof waxy outer layer and exposed inner cells. Placed in dilute 0.2 mol/dm³ sugar, it curls outwards.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><rect x="44" y="30" width="12" height="76" fill="#86efac" stroke="#15803d"/><rect x="56" y="30" width="4" height="76" fill="#14532d"/><text x="106" y="74" font-size="16" font-weight="800" fill="#15803d">➔</text><path d="M174,36 A34,34 0 1,0 174,104" fill="none" stroke="#86efac" stroke-width="11"/><path d="M174,41 A29,29 0 1,0 174,99" fill="none" stroke="#14532d" stroke-width="3.5"/><text x="130" y="128" text-anchor="middle" font-size="9.5" font-weight="700">Dark green = waterproof waxy edge</text></svg>`,
+    prompt:'Explain why the strip curled:',
+    segments:[{t:'Inner cell sap is '},{b:0},{t:' than 0.2 mol/dm³ sugar, so water enters exposed inner cells by '},{b:1},{t:'. They swell and become '},{b:2},{t:', while the waxy outer layer '},{b:3},{t:'.'}],
+    blanks:[
+      {c:'more concentrated',o:['more concentrated','more dilute','identical','completely dry']},
+      {c:'osmosis',o:['osmosis','active transport','photosynthesis','transpiration']},
+      {c:'turgid and longer',o:['turgid and longer','plasmolysed','burst','waterproof']},
+      {c:'absorbs no water and cannot expand',o:['absorbs no water and cannot expand','swells twice as fast','melts','pumps sugar']}
+    ],
+    ok:'Spot On! Inner cells swell by osmosis while the waterproof waxy layer stays short, bending the stem!',
+    err:'Because the outer layer is waxy/waterproof, only exposed inner cells take in water by osmosis and lengthen, causing curling.'
+  },
+  { id:'s9', title:'9. Boiled Carrot Pieces', tier:'all', type:'choice', badge:'AQA Trap',
+    context:'Boiled carrot pieces placed in 0.0–0.8 mol/dm³ sugar solutions show 0% mass change everywhere.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><rect x="75" y="38" width="110" height="78" rx="6" fill="#ffedd5" stroke="#334155" stroke-width="2"/><rect x="106" y="66" width="48" height="32" rx="5" fill="#fb923c" stroke="#c2410c" stroke-width="2" stroke-dasharray="4 3"/><text x="130" y="24" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b91c1c">Boiled (100°C) → 0% Change</text></svg>`,
+    prompt:'Why did osmosis NOT occur in the boiled carrot?',
+    options:[
+      {t:'Boiling damaged / denatured the partially permeable cell membranes so they became leaky.',c:true},
+      {t:'Boiling killed the cells so they could no longer respire to power osmosis.',c:false},
+      {t:'Boiling melted the sugar so it could not dissolve.',c:false},
+      {t:'Boiling sealed the cellulose cell walls with wax.',c:false}
+    ],
+    ok:'Spot On! AQA mark schemes IGNORE "cells are dead" because osmosis is passive — you must say the membrane was damaged!',
+    err:'AQA examiners IGNORE "cells are dead" because osmosis does not require respiration. Boiling damages the partially permeable membrane!'
+  },
+  { id:'s10', title:'10. Guard Cells Opening Stomata', tier:'higher', type:'cloze', badge:'Higher / Separate',
+    context:'In daylight, guard cells make glucose by photosynthesis. Their inner wall is thicker than their outer wall.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><path d="M124,24 C80,32 72,108 124,116 C108,92 108,48 124,24 Z" fill="#86efac" stroke="#14532d" stroke-width="3"/><path d="M136,24 C180,32 188,108 136,116 C152,92 152,48 136,24 Z" fill="#86efac" stroke="#14532d" stroke-width="3"/><text x="130" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#0369a1">Stoma</text></svg>`,
+    prompt:'Explain how making glucose opens the stoma:',
+    segments:[{t:'More glucose makes guard cell cytoplasm more concentrated, so '},{b:0},{t:' enters by '},{b:1},{t:'. Guard cells become '},{b:2},{t:' and curve apart to open the stoma.'}],
+    blanks:[
+      {c:'water',o:['water','carbon dioxide','starch','chlorophyll']},
+      {c:'osmosis',o:['osmosis','active transport','evaporation','respiration']},
+      {c:'turgid',o:['turgid','plasmolysed','crenated','flaccid']}
+    ],
+    ok:'Spot On! Glucose raises solute concentration → water enters by osmosis → guard cells become turgid and bend open.',
+    err:'Extra glucose lowers water concentration inside guard cells, so water enters by osmosis and makes them turgid.'
+  },
+  { id:'s11', title:'11. Untreated Diabetes & Body Cells', tier:'higher', type:'choice', badge:'Human Biology',
+    context:'In untreated diabetes, blood glucose stays dangerously high (14 mmol/dm³ instead of ~5 mmol/dm³).',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#fef2f2"/><rect x="18" y="28" width="224" height="84" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><path d="M130,44 L138,54 L152,52 L148,64 L160,70 L148,78 L152,90 L138,88 L130,98 L122,88 L108,90 L112,78 L100,70 L112,64 L108,52 L122,54 Z" fill="#f87171" stroke="#991b1b" stroke-width="2"/><text x="130" y="130" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">High glucose in blood plasma</text></svg>`,
+    prompt:'How does high blood glucose harm body cells via osmosis?',
+    options:[
+      {t:'Water leaves body cells into the more concentrated blood through partially permeable membranes, causing cells to shrink.',c:true},
+      {t:'Water enters body cells from blood by osmosis, causing them to burst.',c:false},
+      {t:'Glucose enters by osmosis, causing cells to become plasmolysed.',c:false},
+      {t:'Body cells become turgid and cannot divide.',c:false}
+    ],
+    ok:'Spot On! Concentrated blood draws water OUT of body cells by osmosis so they shrink (never say plasmolysed for animal cells).',
+    err:'High blood glucose makes blood MORE concentrated than cell cytoplasm, drawing water OUT of body cells so they shrink.'
+  },
+  { id:'s12', title:'12. Surface Area: 30 Mins vs. 24 Hours', tier:'higher', type:'choice', badge:'Practical Twist',
+    context:'Identical potato cylinders are cut into 1, 2, 3, 4, or 5 discs (higher surface area) and placed in distilled water. At 30 mins, higher SA has a larger % increase. What happens after 24 HOURS?',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><rect x="26" y="34" width="84" height="76" rx="6" fill="#dbeafe" stroke="#334155"/><rect x="48" y="52" width="40" height="44" rx="4" fill="#fde68a" stroke="#b45309"/><text x="68" y="126" text-anchor="middle" font-size="9.5" font-weight="700">1 Piece</text><rect x="150" y="34" width="84" height="76" rx="6" fill="#dbeafe" stroke="#334155"/><rect x="172" y="48" width="40" height="9" fill="#fde68a" stroke="#b45309"/><rect x="172" y="61" width="40" height="9" fill="#fde68a" stroke="#b45309"/><rect x="172" y="74" width="40" height="9" fill="#fde68a" stroke="#b45309"/><rect x="172" y="87" width="40" height="9" fill="#fde68a" stroke="#b45309"/><text x="192" y="126" text-anchor="middle" font-size="9.5" font-weight="700">4 Pieces (High SA)</text></svg>`,
+    prompt:'What is the expected result after 24 hours in distilled water?',
+    options:[
+      {t:'All groups reach the SAME % mass increase because every group becomes fully turgid (cell walls fully stretched).',c:true},
+      {t:'High SA gains 5× more mass and bursts.',c:false},
+      {t:'All groups lose mass because osmosis reverses.',c:false},
+      {t:'1 whole piece absorbs zero water even in 24 hours.',c:false}
+    ],
+    ok:'Spot On! Surface area affects RATE (faster at 30 mins), not final capacity — by 24 hours all reach full turgidity!',
+    err:'Larger surface area speeds up osmosis initially, but after 24 hours all potato pieces reach maximum turgidity where stretched cell walls stop further uptake.'
+  },
+  { id:'s13', title:'13. Cystic Fibrosis & Lung Mucus', tier:'higher', type:'cloze', badge:'Higher Synoptic',
+    context:'Healthy airway cells pump chloride ions (Cl⁻) into the mucus layer so water follows out to keep mucus runny.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><rect x="20" y="20" width="220" height="42" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="130" y="45" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Mucus Layer (Cl⁻ pumped here)</text><rect x="20" y="74" width="220" height="46" rx="6" fill="#dcfce7" stroke="#15803d"/><text x="130" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">Airway Lining Cell</text></svg>`,
+    prompt:'Explain why pumping Cl⁻ ions draws water into the mucus:',
+    segments:[{t:'Pumping Cl⁻ ions makes the mucus '},{b:0},{t:' than inside the cell. Therefore '},{b:1},{t:' leaves the cell by '},{b:2},{t:' across the '},{b:3},{t:'.'}],
+    blanks:[
+      {c:'more concentrated',o:['more concentrated','more dilute','pure water','isotonic']},
+      {c:'water',o:['water','mucus','chloride solution','oxygen']},
+      {c:'osmosis',o:['osmosis','active transport','respiration','mitosis']},
+      {c:'partially permeable membrane',o:['partially permeable membrane','cellulose cell wall','vacuole','ribosome']}
+    ],
+    ok:'Spot On! Extra Cl⁻ makes mucus more concentrated → water follows out of airway cells by osmosis across the partially permeable membrane.',
+    err:'Ions raise solute concentration outside the cell, so WATER (not solution) leaves by osmosis through the partially permeable membrane.'
+  },
+  { id:'s14', title:'14. Root Hair Cells in Damp Soil', tier:'all', type:'choice', badge:'Cell Adaptation',
+    context:'Millions of microscopic root hair cells project between soil particles into dilute soil water.',
+    svg:`<svg viewBox="0 0 260 140"><rect width="260" height="140" rx="8" fill="#f8fafc"/><path d="M28,34 H96 V60 H224 C234,60 234,82 224,82 H96 V110 H28 Z" fill="#bbf7d0" stroke="#14532d" stroke-width="3"/><path d="M38,44 H88 V66 H216 C221,66 221,76 216,76 H88 V100 H38 Z" fill="#38bdf8" opacity="0.7"/><text x="130" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Dilute soil water enters by osmosis</text></svg>`,
+    prompt:'How are root hair cells adapted to maximise water uptake by osmosis?',
+    options:[
+      {t:'Long, thin projections give a large surface area and short diffusion pathway for faster osmosis.',c:true},
+      {t:'Thick waxy walls pump water in by active transport.',c:false},
+      {t:'Packed with chloroplasts to release oxygen for osmosis.',c:false},
+      {t:'Large pores let soil particles diffuse into the vacuole.',c:false}
+    ],
+    ok:'Spot On! Large surface area + thin wall/short diffusion pathway = faster rate of osmosis.',
+    err:'Link structure to rate of osmosis: long, thin projections maximise surface area and keep the diffusion pathway short.'
+  }
+];
+
+let applyIdx=0, applyScore=0, applyStreak=0, applyDone=new Set();
+function getFiltScens(){ return APPLY_SCENARIOS.filter(s=>!(appState.tierFilter==='foundation'&&s.tier==='higher')); }
+function renderScenarioNav(){
+  const list=getFiltScens(); if(applyIdx>=list.length) applyIdx=0;
+  const doneCnt=list.filter(s=>applyDone.has(s.id)).length;
+  document.getElementById('applyTotal').textContent=list.length;
+  document.getElementById('applyDone').textContent=doneCnt;
+  document.getElementById('applyScore').textContent=applyScore;
+  document.getElementById('applyStreak').textContent=applyStreak;
+  document.getElementById('applyProgressBar').style.width=list.length?`${Math.round(doneCnt/list.length*100)}%`:'0%';
+  const nav=document.getElementById('scenarioNav');
+  nav.innerHTML=list.map((s,i)=>`<button class="scen-pill ${i===applyIdx?'active':''} ${applyDone.has(s.id)?'completed':''}" data-si="${i}">${applyDone.has(s.id)?'✓ ':''}${i+1}</button>`).join('');
+  nav.querySelectorAll('.scen-pill').forEach(b=>b.addEventListener('click',()=>{ applyIdx=+b.getAttribute('data-si'); renderScenarioNav(); renderCurrentScenario(); }));
+}
+function renderCurrentScenario(){
+  const list=getFiltScens(), card=document.getElementById('scenarioCard');
+  if(!list.length){ card.innerHTML='<p>No scenarios for this tier.</p>'; return; }
+  const s=list[applyIdx];
+  let bodyHtml='';
+  if(s.type==='choice'){
+    const shuf=fisherYatesShuffle(s.options);
+    bodyHtml=`<div class="choice-grid">${shuf.map((o,i)=>`<button class="choice-btn" data-ok="${o.c?1:0}"><strong>${String.fromCharCode(65+i)}.</strong> ${escapeHtml(o.t)}</button>`).join('')}</div>`;
+  } else {
+    const para=s.segments.map(seg=>{
+      if(seg.t!==undefined) return escapeHtml(seg.t);
+      const opts=fisherYatesShuffle(s.blanks[seg.b].o);
+      return `<select class="cloze-select" data-b="${seg.b}"><option value="">-- Choose --</option>${opts.map(o=>`<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('')}</select>`;
+    }).join('');
+    bodyHtml=`<div class="cloze-box">${para}</div><div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><button class="btn" id="chkCloze">✓ Check Answer</button><button class="btn btn-secondary" id="rstCloze">🔀 Reshuffle</button></div>`;
+  }
+  card.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.75rem;">
+      <h3 style="margin:0;color:var(--primary-dark);">${escapeHtml(s.title)}</h3>
+      <div><span class="badge badge-marks">${escapeHtml(s.badge)}</span> <span class="badge ${s.tier==='higher'?'badge-higher':'badge-all'}">${s.tier==='higher'?'Higher':'All'}</span></div>
+    </div>
+    <div class="scenario-layout">
+      <div class="scenario-visual">${s.svg}<p style="font-size:0.8rem;color:var(--text-muted);margin:0.5rem 0 0;text-align:left;">${escapeHtml(s.context)}</p></div>
+      <div>
+        <div style="font-weight:700;margin-bottom:0.4rem;">${escapeHtml(s.prompt)}</div>
+        ${bodyHtml}
+        <div class="feedback-banner" id="applyFb"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);">
+          <button class="btn btn-secondary btn-sm" id="prevS" ${applyIdx===0?'disabled':''}>← Prev</button>
+          <button class="btn btn-sm" id="nextS">${applyIdx<list.length-1?'Next Scenario →':'Back to 1 ↺'}</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('prevS').addEventListener('click',()=>{ if(applyIdx>0){applyIdx--;renderScenarioNav();renderCurrentScenario();} });
+  document.getElementById('nextS').addEventListener('click',()=>{ applyIdx=(applyIdx+1)%list.length; renderScenarioNav(); renderCurrentScenario(); });
+  if(s.type==='choice'){
+    card.querySelectorAll('.choice-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      const ok=btn.getAttribute('data-ok')==='1', fb=document.getElementById('applyFb');
+      card.querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('correct','wrong'));
+      if(ok){ btn.classList.add('correct'); celebrateCorrect(); if(!applyDone.has(s.id)){applyDone.add(s.id);applyScore+=10;} applyStreak++; fb.className='feedback-banner fb-success show'; fb.innerHTML=`<strong>🎉 Spot On!</strong> ${escapeHtml(s.ok)}`; }
+      else { btn.classList.add('wrong'); alertIncorrect(); applyStreak=0; fb.className='feedback-banner fb-error show'; fb.innerHTML=`<strong>❌ Why was that wrong?</strong> ${escapeHtml(s.err)} <div style="margin-top:0.45rem;"><button class="btn btn-sm btn-secondary" onclick="renderCurrentScenario()">🔀 Reshuffle &amp; Retry</button></div>`; }
+      renderScenarioNav();
+    }));
+  } else {
+    document.getElementById('rstCloze').addEventListener('click', renderCurrentScenario);
+    document.getElementById('chkCloze').addEventListener('click', ()=>{
+      const sels=[...card.querySelectorAll('.cloze-select')], fb=document.getElementById('applyFb');
+      let filled=true, allOk=true;
+      sels.forEach(sl=>{
+        const exp=s.blanks[+sl.getAttribute('data-b')].c; sl.classList.remove('sel-correct','sel-wrong');
+        if(!sl.value){ filled=false; sl.classList.add('sel-wrong'); }
+        else if(sl.value===exp) sl.classList.add('sel-correct');
+        else { allOk=false; sl.classList.add('sel-wrong'); }
+      });
+      if(!filled){ alertIncorrect(); fb.className='feedback-banner fb-error show'; fb.innerHTML='<strong>⚠️ Select an option in every drop-down first.</strong>'; return; }
+      if(allOk){ celebrateCorrect(); if(!applyDone.has(s.id)){applyDone.add(s.id);applyScore+=15;} applyStreak++; fb.className='feedback-banner fb-success show'; fb.innerHTML=`<strong>🎉 Spot On!</strong> ${escapeHtml(s.ok)}`; }
+      else { alertIncorrect(); applyStreak=0; fb.className='feedback-banner fb-error show'; fb.innerHTML=`<strong>❌ Why was that wrong?</strong> ${escapeHtml(s.err)}`; }
+      renderScenarioNav();
+    });
+  }
+}
+
+// ========== SECTION 4: AQA EXAM PRACTICE (10 QUESTIONS) ==========
+const EXAM_QS = [
+  { id:'eq1', title:'Q1. Visking Tubing & Unknown Solution Z', tier:'all', cats:['maths','unfamiliar'], marks:9,
+    stem:'A student fills 5 partially permeable bags with 10% sugar solution, weighs them, and places them into 0%, 5%, 10%, 15% sugar solutions and unknown Solution Z for 30 minutes. In 10% sugar: start = 15.0 g, end = 15.0 g. In 15% sugar: start = 14.8 g, end = 13.7 g. In Solution Z: % change = +8.5% (graph crosses +8.5% at 3.0% sugar).',
+    parts:[
+      { p:'(a) State the independent variable in this investigation.', m:1, type:'text', kw:[{l:'Concentration of sugar solution',t:['concentration','sugar']}], ms:[{pt:'Concentration of sugar solution (outside the bag).',note:'Do not accept "amount of sugar".'}] },
+      { p:'(b) Why did the student dry the outside of each bag with a paper towel before weighing?', m:1, type:'text', kw:[{l:'Remove surface water/solution',t:['surface','excess','water','solution','outside']}], ms:[{pt:'To remove excess surface water/solution so it does not add to the measured mass.',note:'Allow: so only mass of bag + contents is measured.'}] },
+      { p:'(c) Calculate the percentage change in mass of the bag in 15% sugar solution (start 14.8 g → end 13.7 g). Give your answer to 1 decimal place.', m:3, type:'num', ans:-7.4, tol:0.15, unit:'%', ms:[{pt:'Change = 13.7 − 14.8 = −1.1 g (1 mark)'},{pt:'(−1.1 ÷ 14.8) × 100 = −7.432... (1 mark)'},{pt:'= −7.4% to 1 d.p. (1 mark)',note:'Allow 7.4% if "decrease" stated; allow ecf from step 1.'}] },
+      { p:'(d) Use the graph information (+8.5% corresponds to 3.0% sugar) to explain why the bag in Solution Z gained mass.', m:4, type:'text', kw:[{l:'3.0% / more dilute than 10%',t:['3','dilute','lower']},{l:'Water enters',t:['water']},{l:'Osmosis',t:['osmosis']},{l:'Partially permeable',t:['partially permeable']}], ms:[{pt:'Solution Z has a concentration of ~3.0%, which is more dilute than the 10% sugar inside the bag.'},{pt:'Water moves into the bag down its water concentration gradient.'},{pt:'By osmosis.'},{pt:'Through the partially permeable membrane.',note:'Do not accept sugar moving by osmosis.'}] }
+    ]
+  },
+  { id:'eq2', title:'Q2. Required Practical 3 — Potato Cylinders in Sugar Solutions', tier:'all', cats:['practical','sixmark','maths'], marks:10,
+    stem:'Plan an investigation to determine the internal solute concentration of potato tissue using a cork borer, potato, sugar solutions (0.0 to 1.0 mol/dm³), balance, and paper towels.',
+    parts:[
+      { p:'(a) Describe a valid method a student could follow to obtain accurate results. [6 marks]', m:6, type:'text', kw:[{l:'Cut equal cylinders/remove skin',t:['cork borer','equal','length','size','skin']},{l:'Blot & measure starting mass',t:['blot','dry','starting mass','initial','balance']},{l:'Range of concentrations (≥5)',t:['concentration','0.0','0.2','range','five']},{l:'Control variables (vol, temp, time)',t:['volume','temperature','same time','control']},{l:'Re-blot & final mass',t:['re-weigh','final mass','blot']},{l:'Calculate % change & plot graph',t:['percentage','%','graph','x-intercept','0%']}], ms:[{pt:'Level 3 (5–6 marks): Logical, coherent method giving valid results:'},{pt:'Cut ≥5 potato cylinders of identical diameter & length (e.g. 3 cm) with no skin.'},{pt:'Blot dry with paper towel and record starting mass using a digital balance.'},{pt:'Place each cylinder into the same volume (e.g. 25 cm³) of different sugar concentrations (0.0, 0.2, 0.4, 0.6, 0.8, 1.0 mol/dm³) at the same temperature for the same time (e.g. 60 mins).'},{pt:'Remove, gently blot dry, and record final mass.'},{pt:'Calculate % change in mass, plot against concentration, draw line of best fit, and read concentration at 0% change.',note:'Ignore "amount" instead of volume.'}] },
+      { p:'(b) A potato cylinder had a starting mass of 2.60 g and a final mass of 2.99 g in 0.0 mol/dm³ water. Calculate its % change in mass.', m:2, type:'num', ans:15.0, tol:0.15, unit:'%', ms:[{pt:'(2.99 − 2.60) ÷ 2.60 × 100 = 0.39 ÷ 2.60 × 100'},{pt:'= +15.0% (or 15%)'}] },
+      { p:'(c) Why is percentage change in mass calculated rather than just change in mass?', m:2, type:'text', kw:[{l:'Different starting masses',t:['different','starting','initial']},{l:'Valid comparison',t:['compare','comparison','valid']}], ms:[{pt:'Because the potato cylinders had different starting masses.'},{pt:'Allows a valid comparison between concentrations.',note:'Do NOT accept "to make it a fair test".'}] }
+    ]
+  },
+  { id:'eq3', title:'Q3. Salt Concentration & Plant Cell Structure', tier:'all', cats:['sixmark','maths'], marks:10,
+    stem:'Three potato strips placed in 0.8 mol/dm³ salt solution gave % changes in mass of −14.2%, −15.1%, and −14.8%.',
+    parts:[
+      { p:'(a) Calculate the mean percentage change in mass to 1 decimal place.', m:2, type:'num', ans:-14.7, tol:0.1, unit:'%', ms:[{pt:'(−14.2 + −15.1 + −14.8) ÷ 3 = −44.1 ÷ 3'},{pt:'= −14.7%'}] },
+      { p:'(b) State TWO control variables the student must keep constant.', m:2, type:'text', kw:[{l:'Temperature / time / volume / size',t:['temperature','time','volume','surface area','length','variety']}], ms:[{pt:'Any two from: temperature; volume of salt solution; time in solution; dimensions/surface area of potato; same potato/variety.',note:'Ignore "amount" of solution.'}] },
+      { p:'(c) Explain the appearance of a potato cell after 1 hour in 0.8 mol/dm³ salt solution compared to distilled water. Refer to cell wall, cell membrane, cytoplasm, and vacuole. [6 marks]', m:6, type:'text', kw:[{l:'Distilled water: water enters by osmosis',t:['enter','into','osmosis']},{l:'Turgid / swollen vacuole',t:['turgid','swollen','larger vacuole']},{l:'Cell wall prevents bursting',t:['cell wall','burst']},{l:'0.8 salt: water exits by osmosis',t:['out','leaves','exit']},{l:'Vacuole shrinks',t:['smaller','shrink','vacuole']},{l:'Membrane pulls away / plasmolysed',t:['membrane','pulls away','plasmolys']}], ms:[{pt:'In distilled water, external solution is more dilute so water enters by osmosis.'},{pt:'Vacuole swells and pushes cytoplasm/cell membrane firmly against the cellulose cell wall (turgid).'},{pt:'Strong cell wall prevents the plant cell from bursting.'},{pt:'In 0.8 mol/dm³ salt solution, external solution is more concentrated so water leaves by osmosis.'},{pt:'Vacuole shrinks and cytoplasm volume decreases.'},{pt:'Cell membrane pulls away from the rigid cell wall (cell becomes plasmolysed / flaccid).'}] }
+    ]
+  },
+  { id:'eq4', title:'Q4. Artificial Membrane Bags in Four Drinks', tier:'all', cats:['unfamiliar'], marks:6,
+    stem:'Artificial partially permeable bags filled with 5% sugar solution were placed into Drink A (0.1% sugar), Drink B (4.2% sugar), Drink C (6.9%), and Drink D (10.6%) for 20 minutes.',
+    parts:[
+      { p:'(a) Explain why the bag placed in Drink A (0.1%) gained the most mass.', m:4, type:'text', kw:[{l:'0.1% more dilute / steepest gradient',t:['dilute','gradient','difference','lower']},{l:'Water enters bag',t:['water','enter','into']},{l:'Osmosis',t:['osmosis']},{l:'Partially permeable membrane',t:['partially permeable']}], ms:[{pt:'Drink A (0.1%) is much more dilute than 5% inside the bag (steepest water concentration gradient).'},{pt:'Water moves into the bag.'},{pt:'By osmosis.'},{pt:'Through the partially permeable artificial membrane.'}] },
+      { p:'(b) Explain why the bag in Drink B (4.2%) had the smallest change in mass.', m:2, type:'text', kw:[{l:'Closest to 5% / smallest difference',t:['closest','smallest','4.2','0.8']},{l:'Smallest gradient / slowest osmosis',t:['gradient','slowest','least']}], ms:[{pt:'4.2% is closest in concentration to the 5% solution inside the bag.'},{pt:'Therefore the concentration gradient is smallest, so the net rate of osmosis is slowest.'}] }
+    ]
+  },
+  { id:'eq5', title:'Q5. Seashore Lugworms in Salt Solutions', tier:'all', cats:['unfamiliar','maths'], marks:8,
+    stem:'Scientists placed groups of 10 seashore lugworms into salt solutions (1 to 5 AU) for 8 hours. Group at 2.0 AU started at 25.0 g and finished at 30.0 g.',
+    parts:[
+      { p:'(a) Why did the scientists use groups of 10 lugworms at each concentration rather than 1?', m:1, type:'text', kw:[{l:'Mean / reduce random error / identify anomalies',t:['mean','average','anomal','reliab','random']}], ms:[{pt:'To calculate a mean / reduce the effect of individual variation (random error) / identify anomalies.',note:'Ignore unqualified "fair test".'}] },
+      { p:'(b) Calculate the percentage change in mass of the lugworms at 2.0 AU (25.0 g → 30.0 g).', m:2, type:'num', ans:20.0, tol:0.1, unit:'%', ms:[{pt:'(30.0 − 25.0) ÷ 25.0 × 100 = 5.0 ÷ 25.0 × 100'},{pt:'= +20.0%'}] },
+      { p:'(c) At 3.0 AU the mass changed by 0%, while at 5.0 AU mass dropped by 50%. Explain both observations.', m:5, type:'text', kw:[{l:'3.0 AU = isotonic / equal concentration',t:['isotonic','same','equal','equilibrium']},{l:'No net water movement',t:['no net']},{l:'5.0 AU more concentrated',t:['concentrated','higher']},{l:'Water leaves lugworms',t:['water','leaves','out']},{l:'Osmosis through partially permeable membrane',t:['osmosis','membrane']}], ms:[{pt:'At 3.0 AU the salt concentration equals inside the lugworms (isotonic).'},{pt:'So there is no net movement of water (water enters and leaves at the same rate).'},{pt:'At 5.0 AU the external solution is more concentrated than inside the lugworms.'},{pt:'Water moves out of the lugworms by osmosis.'},{pt:'Across their partially permeable membranes, reducing their mass.'}] }
+    ]
+  },
+  { id:'eq6', title:'Q6. Surface Area of Potato Pieces — 30 Mins vs. 24 Hours', tier:'higher', cats:['practical','higher'], marks:7,
+    stem:'A student cuts identical potato cylinders into 1, 2, 3, 4, and 5 pieces (increasing surface area) and places them in distilled water. At 30 minutes, % mass increase rises with surface area.',
+    parts:[
+      { p:'(a) Explain why increasing surface area caused a greater % increase in mass after 30 minutes.', m:3, type:'text', kw:[{l:'More water enters',t:['more water','faster']},{l:'Osmosis',t:['osmosis']},{l:'Larger surface area / more membrane exposed',t:['surface area','membrane','contact']}], ms:[{pt:'Larger surface area exposes more cell membrane to the distilled water.'},{pt:'So water enters the potato cells faster by osmosis.'},{pt:'Leading to a greater mass gain in the same 30-minute time.'}] },
+      { p:'(b) Predict and explain the results if all five beakers are left for 24 hours instead of 30 minutes.', m:4, type:'text', kw:[{l:'Same % increase for all',t:['same','equal','identical']},{l:'Maximum turgidity / full of water',t:['turgid','maximum','full']},{l:'Cell walls stretched',t:['cell wall','stretch']},{l:'No further net water entry',t:['stop','no more','equilibrium']}], ms:[{pt:'All five groups will show approximately the same % increase in mass.'},{pt:'Because after 24 hours even the lowest surface area pieces have absorbed their maximum volume of water.'},{pt:'All cells become completely turgid as cell walls are fully stretched.'},{pt:'Preventing any further net entry of water.'}] }
+    ]
+  },
+  { id:'eq7', title:'Q7. Green Pepper Tissue Investigation', tier:'higher', cats:['unfamiliar','maths'], marks:7,
+    stem:'Strips of green pepper were placed in 0.0 to 0.5 mol/dm³ sucrose solutions. At 0.25 mol/dm³ there was 0% change in mass. At 0.5 mol/dm³ the strips lost 12% mass and felt soft.',
+    parts:[
+      { p:'(a) Why were the peppers stored in a fridge at 5°C before the experiment rather than at 25°C?', m:2, type:'text', kw:[{l:'Less evaporation / slower respiration',t:['evaporat','water loss','respiration','fresh','decay']}], ms:[{pt:'Reduces water loss by evaporation from the pepper tissue.'},{pt:'Or slows down respiration / bacterial decay so internal sugar concentration stays constant.'}] },
+      { p:'(b) State the internal concentration of the green pepper cells and explain why strips lost mass at 0.5 mol/dm³.', m:5, type:'text', kw:[{l:'0.25 mol/dm³',t:['0.25']},{l:'0.5 is more concentrated',t:['concentrated','higher']},{l:'Water leaves cells',t:['water','leaves','out']},{l:'Osmosis through partially permeable membrane',t:['osmosis','membrane']},{l:'Cells become flaccid/plasmolysed',t:['flaccid','plasmolys','turgor']}], ms:[{pt:'Internal concentration = 0.25 mol/dm³ (where % change = 0%).'},{pt:'0.5 mol/dm³ sucrose is more concentrated than inside the pepper cells.'},{pt:'Water moves out of the pepper cells by osmosis.'},{pt:'Through partially permeable cell membranes.'},{pt:'Cells lose turgor pressure and become flaccid/plasmolysed, making strips soft.'}] }
+    ]
+  },
+  { id:'eq8', title:'Q8. Guard Cells & Stomata Opening (Separate Biology)', tier:'higher', cats:['unfamiliar'], marks:5,
+    stem:'In daylight, photosynthesis inside guard cells increases their internal glucose concentration, causing the stoma between them to open.',
+    parts:[
+      { p:'(a) Explain how increased glucose concentration inside guard cells causes the stoma to open.', m:5, type:'text', kw:[{l:'Higher solute / lower water conc.',t:['concentrated','solute','lower water']},{l:'Water enters guard cells',t:['water','enter','into']},{l:'Osmosis',t:['osmosis']},{l:'Become turgid / swell',t:['turgid','swell']},{l:'Uneven wall thickness / curve apart',t:['wall','thick','curve','bend']}], ms:[{pt:'Dissolved glucose increases solute concentration (lowers water concentration) inside guard cells.'},{pt:'Water moves into guard cells from surrounding epidermal cells.'},{pt:'By osmosis through partially permeable membranes.'},{pt:'Guard cells swell and become turgid.'},{pt:'Because the inner wall is thicker/less elastic than the outer wall, the cells curve apart, opening the stoma.'}] }
+    ]
+  },
+  { id:'eq9', title:'Q9. High Blood Glucose & Cystic Fibrosis Mucus', tier:'higher', cats:['unfamiliar'], marks:6,
+    stem:'Osmosis plays crucial roles in human health, including blood glucose regulation and airway mucus hydration.',
+    parts:[
+      { p:'(a) Explain how dangerously high blood glucose in untreated diabetes harms body cells.', m:3, type:'text', kw:[{l:'Blood more concentrated',t:['concentrated','higher']},{l:'Water leaves cells by osmosis',t:['water','leaves','out','osmosis']},{l:'Cells shrink / crenate',t:['shrink','smaller','crenat']}], ms:[{pt:'High glucose makes blood plasma more concentrated than cell cytoplasm.'},{pt:'Water moves out of body cells by osmosis across partially permeable membranes.'},{pt:'Body cells shrink (crenate) and cannot function properly.',note:'Ignore "flaccid" or "plasmolysed".'}] },
+      { p:'(b) In healthy lungs, airway cells pump Cl⁻ ions into mucus. Explain why water follows into the mucus.', m:3, type:'text', kw:[{l:'Mucus becomes more concentrated',t:['concentrated','higher','lower water']},{l:'Water moves out of cells',t:['water','out','into mucus']},{l:'Osmosis across partially permeable membrane',t:['osmosis','membrane']}], ms:[{pt:'Cl⁻ ions increase solute concentration in the mucus outside the cell.'},{pt:'Water moves from the dilute cytoplasm into the concentrated mucus.'},{pt:'By osmosis across the partially permeable cell membrane.'}] }
+    ]
+  },
+  { id:'eq10', title:'Q10. Boiled Carrots & Reverse Osmosis Desalination', tier:'all', cats:['unfamiliar','practical'], marks:6,
+    stem:'(1) Boiled carrot pieces show no change in mass in any sugar solution. (2) Reverse osmosis uses high pressure to push seawater through a partially permeable membrane to produce drinking water.',
+    parts:[
+      { p:'(a) Explain why boiled carrot pieces showed 0% change in mass across all sugar concentrations.', m:2, type:'text', kw:[{l:'Cell membrane damaged / denatured',t:['membrane','damage','denatur','destroy']},{l:'No longer partially permeable',t:['partially permeable','leaky','osmosis']}], ms:[{pt:'Boiling damaged / denatured the cell membranes.'},{pt:'They are no longer selectively partially permeable, so osmosis cannot occur.',note:'IGNORE "the cells are dead".'}] },
+      { p:'(b) Explain how reverse osmosis produces pure water from salty seawater, and state one disadvantage.', m:4, type:'text', kw:[{l:'High pressure forces water against gradient',t:['pressure','force','against']},{l:'Small water passes membrane / salt blocked',t:['small','water','salt','block','pore']},{l:'Disadvantage: expensive / lots of energy',t:['energy','expensive','cost','electricity','carbon']}], ms:[{pt:'High pressure forces water from concentrated seawater to pure water (against the normal osmosis gradient).'},{pt:'Water molecules are small enough to pass through the partially permeable membrane.'},{pt:'Larger salt ions cannot pass through the pores and are left behind.'},{pt:'Disadvantage: requires large amounts of electrical energy / expensive to run / high carbon footprint.'}] }
+    ]
+  }
+];
+
+let examCat='all';
+document.getElementById('walkthroughToggleBtn').addEventListener('click', e=>{
+  appState.walkthroughMode=!appState.walkthroughMode;
+  document.body.classList.toggle('walkthrough-mode', appState.walkthroughMode);
+  e.target.textContent=appState.walkthroughMode?'👩‍🏫 Walkthrough Mode: ON':'👩‍🏫 Walkthrough Mode: OFF';
+});
+document.querySelectorAll('#examCategoryPills button').forEach(b=>b.addEventListener('click',()=>{
+  examCat=b.getAttribute('data-cat');
+  document.querySelectorAll('#examCategoryPills button').forEach(x=>x.classList.toggle('btn-secondary', x!==b));
+  renderExamQuestions();
+}));
+
+function renderExamQuestions(){
+  const cont=document.getElementById('examQuestionsContainer');
+  const list=EXAM_QS.filter(q=>{
+    if(appState.tierFilter==='foundation' && q.tier==='higher') return false;
+    if(examCat!=='all' && !q.cats.includes(examCat)) return false;
+    return true;
+  });
+  document.getElementById('examVisibleCount').textContent=`Showing ${list.length} of ${EXAM_QS.length} questions`;
+  cont.innerHTML=list.map(q=>`
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;border-bottom:2px solid var(--surface-alt);padding-bottom:0.65rem;margin-bottom:0.8rem;">
+        <h3 style="margin:0;color:var(--primary-dark);">${escapeHtml(q.title)}</h3>
+        <div><span class="badge badge-marks">${q.marks} Marks</span> <span class="badge ${q.tier==='higher'?'badge-higher':'badge-all'}">${q.tier==='higher'?'Higher':'All'}</span></div>
+      </div>
+      <p style="font-size:0.92rem;color:var(--text-muted);margin:0 0 0.75rem;">${escapeHtml(q.stem)}</p>
+      ${q.parts.map((pt,pi)=>{
+        const pid=`${q.id}_${pi}`;
+        const inputHtml = pt.type==='num'
+          ? `<div class="student-input-area" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin:0.5rem 0;">
+               <input type="number" step="0.1" id="in_${pid}" class="exam-num-input" placeholder="Answer"> <strong>${pt.unit||''}</strong>
+               <button class="btn btn-sm" onclick="checkExamNum('${q.id}',${pi})">✓ Auto-Mark</button>
+               <span id="numfb_${pid}" style="font-weight:700;font-size:0.88rem;"></span>
+             </div>`
+          : `<div class="student-input-area">
+               <textarea id="in_${pid}" class="exam-textarea" placeholder="Type your AQA exam response here..."></textarea>
+               <div style="margin-top:0.45rem;"><button class="btn btn-sm btn-secondary" onclick="checkExamKw('${q.id}',${pi})">🔍 Key Word Self-Check</button></div>
+               <div id="kwfb_${pid}"></div>
+             </div>`;
+        return `<div class="exam-part">
+          <div style="display:flex;justify-content:space-between;gap:0.75rem;font-weight:700;margin-bottom:0.5rem;"><span>${escapeHtml(pt.p)}</span><span style="white-space:nowrap;color:var(--warn);">[${pt.m} ${pt.m===1?'mark':'marks'}]</span></div>
+          ${inputHtml}
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.6rem;">
+            <button class="btn btn-sm btn-accent" onclick="revealNextMs('${pid}',${pt.ms.length})">▶ Reveal Next Mark Point</button>
+            <button class="btn btn-sm btn-secondary" onclick="toggleAllMs('${pid}',${pt.ms.length})">👁️ Show/Hide Full Mark Scheme</button>
+          </div>
+          <div class="ms-box" id="ms_${pid}" data-shown="0" style="display:none;">
+            ${pt.ms.map((b,bi)=>`<div class="ms-bullet" id="msb_${pid}_${bi}" style="display:none;"><strong>•</strong> ${escapeHtml(b.pt)}${b.note?`<span class="ms-note">Examiner note: ${escapeHtml(b.note)}</span>`:''}</div>`).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('') || '<div class="card">No questions match this filter.</div>';
+}
+function checkExamNum(qid, pi){
+  const q=EXAM_QS.find(x=>x.id===qid), pt=q.parts[pi], pid=`${qid}_${pi}`;
+  const val=parseFloat(document.getElementById('in_'+pid).value), fb=document.getElementById('numfb_'+pid);
+  if(isNaN(val)){ fb.textContent='Enter a number'; fb.style.color='var(--warn)'; return; }
+  if(Math.abs(val-pt.ans)<=pt.tol){ fb.textContent=`✅ Correct! (${pt.ans}${pt.unit||''})`; fb.style.color='var(--success)'; celebrateCorrect(); }
+  else { fb.textContent=`❌ Not quite — check working in Mark Scheme (watch minus signs & rounding!)`; fb.style.color='var(--danger)'; alertIncorrect(); }
+}
+function checkExamKw(qid, pi){
+  const q=EXAM_QS.find(x=>x.id===qid), pt=q.parts[pi], pid=`${qid}_${pi}`;
+  const txt=(document.getElementById('in_'+pid).value||'').toLowerCase();
+  const box=document.getElementById('kwfb_'+pid);
+  if(!txt.trim()){ box.innerHTML='<span class="kw-pill kw-miss">Write an answer first!</span>'; return; }
+  box.innerHTML=pt.kw.map(g=>{
+    const hit=g.t.some(term=>txt.includes(term));
+    return `<span class="kw-pill ${hit?'kw-hit':'kw-miss'}">${hit?'✓':'○'} ${escapeHtml(g.l)}</span>`;
+  }).join('');
+}
+function revealNextMs(pid, total){
+  const box=document.getElementById('ms_'+pid); box.style.display='block';
+  let shown=+box.getAttribute('data-shown');
+  if(shown<total){ document.getElementById(`msb_${pid}_${shown}`).style.display='block'; shown++; box.setAttribute('data-shown', shown); }
+}
+function toggleAllMs(pid, total){
+  const box=document.getElementById('ms_'+pid), cur=+box.getAttribute('data-shown');
+  if(cur===total && box.style.display==='block'){
+    box.style.display='none'; box.setAttribute('data-shown',0);
+    for(let i=0;i<total;i++) document.getElementById(`msb_${pid}_${i}`).style.display='none';
+  } else {
+    box.style.display='block'; box.setAttribute('data-shown',total);
+    for(let i=0;i<total;i++) document.getElementById(`msb_${pid}_${i}`).style.display='block';
+  }
+}
+
+// ========== SECTION 5: WORKSHEET GENERATOR (PROCEDURAL MATHS + WORD & PDF) ==========
+let wsState = { view:'student', studentHtml:'', msHtml:'', totalMarks:0 };
+
+function generateProceduralTable(){
+  const tissues=[{n:'potato cylinders',u:'mol/dm³'},{n:'carrot cylinders',u:'mol/dm³'},{n:'sweet potato strips',u:'mol/dm³'},{n:'Visking tubing bags',u:'mol/dm³'}];
+  const tis=tissues[Math.floor(Math.random()*tissues.length)];
+  const iso=+(0.25+Math.random()*0.22).toFixed(2);
+  const concs=[0.0,0.2,0.4,0.6,0.8];
+  const baseMass=tis.n.includes('Visking')?14.0:2.8;
+  const rows=concs.map((c,idx)=>{
+    const start=+(baseMass+(Math.random()-0.5)*0.4).toFixed(2);
+    const pctRaw=(iso-c)*38+(Math.random()-0.5)*1.2;
+    const end=+(start*(1+pctRaw/100)).toFixed(2);
+    const diff=+(end-start).toFixed(2);
+    const pct=+((diff/start)*100).toFixed(1);
+    return { c, start, end, diff, pct, hide: (idx===1 || idx===3) };
+  });
+  return { tis, iso, rows };
+}
+
+function buildWorksheet(){
+  const title=document.getElementById('wsTitleInput').value.trim()||'Osmosis Practice Worksheet';
+  const sub=document.getElementById('wsSubtitleInput').value.trim()||'AQA GCSE Biology';
+  const tier=document.getElementById('wsTierSelect').value;
+  const len=document.getElementById('wsLengthSelect').value;
+  const incKw=document.getElementById('wsIncKeywords').checked;
+  const incAp=document.getElementById('wsIncApply').checked;
+  const incMa=document.getElementById('wsIncMaths').checked;
+  const incEx=document.getElementById('wsIncExam').checked;
+
+  const mult = len==='short'?1:(len==='medium'?2:3);
+  let marks=0, sHtml='', mHtml='';
+
+  if(incKw){
+    const pool=FLASHCARDS_DATA.filter(c=>!(tier==='foundation'&&c.tier==='higher'));
+    const chosen=fisherYatesShuffle(pool).slice(0, Math.min(pool.length, 3+mult));
+    const shufDefs=fisherYatesShuffle(chosen.map(c=>({d:c.def,k:c.term})));
+    marks+=chosen.length;
+    sHtml+=`<div class="ws-q-block"><h2>Section A: Key Word Match-Up [${chosen.length} marks]</h2>
+      <p style="font-size:0.86rem;">Match each GCSE key word (1–${chosen.length}) to the correct letter (A–${String.fromCharCode(64+chosen.length)}).</p>
+      <table><thead><tr><th>Key Word</th><th>Letter</th><th>Definition</th></tr></thead><tbody>
+      ${chosen.map((c,i)=>`<tr><td style="text-align:left;font-weight:700;">${i+1}. ${escapeHtml(c.term)}</td><td style="width:55px;"></td><td style="text-align:left;"><strong>${String.fromCharCode(65+i)}.</strong> ${escapeHtml(shufDefs[i].d)}</td></tr>`).join('')}
+      </tbody></table></div>`;
+    mHtml+=`<div class="ws-q-block"><h2>Section A: Key Word Match-Up — Answers [${chosen.length} marks]</h2><ul>
+      ${chosen.map((c,i)=>{ const li=shufDefs.findIndex(x=>x.k===c.term); return `<li><strong>${i+1}. ${escapeHtml(c.term)}</strong> → <strong>${String.fromCharCode(65+li)}</strong></li>`; }).join('')}
+      </ul></div>`;
+  }
+
+  if(incMa){
+    const pd=generateProceduralTable();
+    marks+=7;
+    sHtml+=`<div class="ws-q-block"><h2>Section B: Experimental Data &amp; Percentage Change [7 marks]</h2>
+      <p style="font-size:0.88rem;">A student placed five ${escapeHtml(pd.tis.n)} into different concentrations of sugar solution for 60 minutes. Complete the two missing values (to 1 decimal place) and answer the questions below.</p>
+      <table><thead><tr><th>Sugar Conc. (${pd.tis.u})</th><th>Starting Mass (g)</th><th>Final Mass (g)</th><th>Change in Mass (g)</th><th>% Change in Mass</th></tr></thead><tbody>
+      ${pd.rows.map(r=>`<tr><td>${r.c.toFixed(1)}</td><td>${r.start.toFixed(2)}</td><td>${r.end.toFixed(2)}</td><td>${r.hide?'':((r.diff>0?'+':'')+r.diff.toFixed(2))}</td><td>${r.hide?'':((r.pct>0?'+':'')+r.pct.toFixed(1)+'%')}</td></tr>`).join('')}
+      </tbody></table>
+      <p><strong>1.</strong> Calculate the two missing percentage changes in mass above. Show your working. <em>[4 marks]</em></p>
+      <div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div>
+      <p><strong>2.</strong> Between which two concentrations does the internal solute concentration of the tissue lie? Explain how you know. <em>[2 marks]</em></p>
+      <div class="ws-line"></div><div class="ws-line"></div>
+      <p><strong>3.</strong> Why did the student calculate percentage change in mass instead of just change in mass? <em>[1 mark]</em></p>
+      <div class="ws-line"></div></div>`;
+    const r1=pd.rows[1], r3=pd.rows[3];
+    const isoLow = pd.rows.filter(r=>r.pct>=0).slice(-1)[0]?.c ?? 0.0;
+    const isoHigh = pd.rows.find(r=>r.pct<0)?.c ?? 0.8;
+    mHtml+=`<div class="ws-q-block"><h2>Section B: Experimental Data — Mark Scheme [7 marks]</h2>
+      <p><strong>1.</strong> At 0.2 mol/dm³: change = ${r1.diff>0?'+':''}${r1.diff.toFixed(2)} g (1); (${r1.diff.toFixed(2)} ÷ ${r1.start.toFixed(2)}) × 100 = <strong>${r1.pct>0?'+':''}${r1.pct.toFixed(1)}%</strong> (1).<br>
+      At 0.6 mol/dm³: change = ${r3.diff>0?'+':''}${r3.diff.toFixed(2)} g (1); (${r3.diff.toFixed(2)} ÷ ${r3.start.toFixed(2)}) × 100 = <strong>${r3.pct>0?'+':''}${r3.pct.toFixed(1)}%</strong> (1).</p>
+      <p><strong>2.</strong> Between <strong>${isoLow.toFixed(1)} and ${isoHigh.toFixed(1)} mol/dm³</strong> (approx. ${pd.iso.toFixed(2)} mol/dm³) (1), because % change in mass switches from positive to negative / crosses 0% (no net movement of water) (1).</p>
+      <p><strong>3.</strong> Because the ${escapeHtml(pd.tis.n)} had different starting masses, allowing a valid comparison (1). <em>Do not accept "fair test".</em></p></div>`;
+  }
+
+  if(incAp){
+    const pool=APPLY_SCENARIOS.filter(s=>!(tier==='foundation'&&s.tier==='higher'));
+    const chosen=fisherYatesShuffle(pool).slice(0, Math.min(pool.length, mult));
+    const secMarks=chosen.length*3; marks+=secMarks;
+    sHtml+=`<div class="ws-q-block"><h2>Section C: Apply Your Knowledge [${secMarks} marks]</h2>
+      ${chosen.map((s,i)=>`<div style="margin-bottom:0.85rem;"><p><strong>${i+1}. ${escapeHtml(s.title.replace(/^\d+\.\s*/,''))}:</strong> ${escapeHtml(s.context)} ${escapeHtml(s.prompt)} <em>[3 marks]</em></p><div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div></div>`).join('')}</div>`;
+    mHtml+=`<div class="ws-q-block"><h2>Section C: Apply Your Knowledge — Mark Scheme [${secMarks} marks]</h2>
+      ${chosen.map((s,i)=>`<p><strong>${i+1}. ${escapeHtml(s.title.replace(/^\d+\.\s*/,''))}:</strong> ${escapeHtml(s.ok)}</p>`).join('')}</div>`;
+  }
+
+  if(incEx){
+    const pool=EXAM_QS.filter(q=>!(tier==='foundation'&&q.tier==='higher'));
+    const chosen=fisherYatesShuffle(pool).slice(0, Math.min(pool.length, mult));
+    const secMarks=chosen.reduce((a,q)=>a+q.marks,0); marks+=secMarks;
+    sHtml+=`<div class="ws-q-block"><h2>Section D: AQA Exam-Style Questions [${secMarks} marks]</h2>
+      ${chosen.map((q,qi)=>`<div style="margin-bottom:1rem;"><p><strong>Q${qi+1}. ${escapeHtml(q.title.replace(/^Q\d+\.\s*/,''))}</strong> — ${escapeHtml(q.stem)}</p>
+        ${q.parts.map(pt=>`<p style="margin:0.4rem 0;">${escapeHtml(pt.p)} <strong>[${pt.m} ${pt.m===1?'mark':'marks'}]</strong></p>${'<div class="ws-line"></div>'.repeat(Math.min(7, pt.m+1))}`).join('')}
+      </div>`).join('')}</div>`;
+    mHtml+=`<div class="ws-q-block"><h2>Section D: AQA Exam-Style Mark Scheme [${secMarks} marks]</h2>
+      ${chosen.map((q,qi)=>`<div style="margin-bottom:0.8rem;"><p><strong>Q${qi+1}. ${escapeHtml(q.title.replace(/^Q\d+\.\s*/,''))}</strong></p>
+        ${q.parts.map(pt=>`<p style="margin:0.25rem 0;"><em>${escapeHtml(pt.p)} [${pt.m}]</em></p><ul>${pt.ms.map(b=>`<li>${escapeHtml(b.pt)}${b.note?` <em>(${escapeHtml(b.note)})</em>`:''}</li>`).join('')}</ul>`).join('')}
+      </div>`).join('')}</div>`;
+  }
+
+  const headerS=`<h1>${escapeHtml(title)}</h1><div style="font-size:0.88rem;color:#334155;">${escapeHtml(sub)}</div>
+    <div class="ws-meta-bar"><div>Name: _______________________</div><div>Class: _______</div><div>Date: ________</div><div>Score: ___ / ${marks}</div></div>`;
+  const headerM=`<h1>${escapeHtml(title)} — TEACHER MARK SCHEME</h1><div style="font-size:0.88rem;color:#334155;">${escapeHtml(sub)} | Total Marks: ${marks}</div><hr style="border:1px solid #15803d;margin:0.7rem 0 1rem;">`;
+
+  wsState.totalMarks=marks; wsState.studentHtml=headerS+sHtml; wsState.msHtml=headerM+mHtml;
+  renderWsPreview();
+}
+
+function renderWsPreview(){
+  document.getElementById('wsPreviewContainer').innerHTML = wsState.view==='student' ? wsState.studentHtml : wsState.msHtml;
+  document.getElementById('wsViewStudentBtn').classList.toggle('btn-secondary', wsState.view!=='student');
+  document.getElementById('wsViewMsBtn').classList.toggle('btn-secondary', wsState.view!=='ms');
+}
+function printWs(mode){
+  const prev=wsState.view; wsState.view=mode; renderWsPreview();
+  setTimeout(()=>{ window.print(); wsState.view=prev; renderWsPreview(); }, 80);
+}
+function exportWordDoc(mode){
+  const htmlBody = mode==='student' ? wsState.studentHtml : wsState.msHtml;
+  const fname = (mode==='student'?'St_Romeros_Osmosis_Worksheet':'St_Romeros_Osmosis_Mark_Scheme') + '.doc';
+  const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111;}h1{color:#14532d;font-size:16pt;margin:0;}h2{color:#14532d;font-size:12pt;border-bottom:1.5pt solid #15803d;margin-top:14pt;}table{width:100%;border-collapse:collapse;margin:8pt 0;}th,td{border:1pt solid #475569;padding:5pt;text-align:center;}th{background:#ecfdf5;color:#14532d;}.ws-meta-bar{border:1pt solid #14532d;padding:6pt;margin:8pt 0;font-weight:bold;}.ws-line{border-bottom:1pt dotted #64748b;height:18pt;}</style></head><body>${htmlBody}</body></html>`;
+  const blob=new Blob(['\ufeff', docHtml], {type:'application/msword'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  a.href=url; a.download=fname; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+}
+
+document.getElementById('wsRefreshBtn').addEventListener('click', buildWorksheet);
+document.getElementById('wsViewStudentBtn').addEventListener('click', ()=>{ wsState.view='student'; renderWsPreview(); });
+document.getElementById('wsViewMsBtn').addEventListener('click', ()=>{ wsState.view='ms'; renderWsPreview(); });
+document.getElementById('wsPrintSheetBtn').addEventListener('click', ()=>printWs('student'));
+document.getElementById('wsPrintMsBtn').addEventListener('click', ()=>printWs('ms'));
+document.getElementById('wsWordSheetBtn').addEventListener('click', ()=>exportWordDoc('student'));
+document.getElementById('wsWordMsBtn').addEventListener('click', ()=>exportWordDoc('ms'));
+['wsTitleInput','wsSubtitleInput','wsTierSelect','wsLengthSelect','wsIncKeywords','wsIncApply','wsIncMaths','wsIncExam'].forEach(id=>document.getElementById(id).addEventListener('change', buildWorksheet));
+
+// ========== INITIALISE APP ==========
+syncStickyTabOffset();
+renderFlashcards();
+updateSimUI(); initSimParticles(); requestAnimationFrame(stepSim);
+updateCellComparison(); renderPracBtns(); renderPracTable(); renderPracticalGraph();
+renderScenarioNav(); renderCurrentScenario();
+renderExamQuestions();
+buildWorksheet();
+</script>
+</body>
+</html>
